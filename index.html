@@ -137,6 +137,53 @@ h2,h3{scroll-margin-top:16px}
 .glance{columns:2 260px;gap:24px;margin:0;padding:0;list-style:none}
 .glance li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
 .glance b{display:block}
+/* more */
+.next{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px 6px 6px;font-weight:700;color:#fff}
+.next b{background:var(--sun);color:#111;border-radius:999px;padding:4px 12px;font:900 18px Archivo,sans-serif}
+.season{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.season.good{background:light-dark(#dff5e6,#123a22);color:light-dark(#11612f,#8ee2ab)}
+.season.ok{background:light-dark(#fff2c2,#3a3110);color:light-dark(#7a5a00,#ffd966)}
+.season.risk{background:light-dark(#ffe0e3,#3a1218);color:light-dark(#a50d1f,#ff8d99)}
+.each{font:700 14px Inter,sans-serif;color:var(--blue);margin-left:4px}
+:root[data-theme=dark] .each{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .each{color:var(--sun)}}
+.balnote{font-size:13px;font-weight:600;margin:0}
+.balnote button{border:0;background:none;color:var(--blue);font-weight:800;text-decoration:underline;min-height:32px;padding:0 4px}
+.res{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px 14px}
+.res .big2{font:900 34px/1 Archivo,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .res .big2{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .res .big2{color:var(--sun)}}
+.res p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.g .pd{text-decoration:underline 3px var(--sun);text-underline-offset:3px;font-weight:800}
+/* money+ */
+.tips{display:grid;gap:6px;margin-top:8px;font-size:14px}
+.tips div{background:var(--bg);border-radius:10px;padding:7px 10px}
+.tips b{color:var(--red)}
+.badge{position:absolute;top:10px;right:10px;background:var(--sun);color:#111;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.goalbtn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--blue);background:none;color:var(--blue);font-weight:800;font-size:14px}
+:root[data-theme=dark] .goalbtn{color:var(--sun);border-color:var(--sun)}
+.goal{display:grid;gap:10px}
+.goal .bar{height:16px}
+.goal .bar i{background:linear-gradient(90deg,var(--blue),#2aa7d6)}
+.goal .addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.goal .addrow .fld{flex:1 1 140px}
+/* photos */
+.picks{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin:0 0 6px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.picks button{flex:none;scroll-snap-align:start;width:132px;border:3px solid transparent;border-radius:16px;padding:0;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 4px 12px rgba(0,30,110,.15);text-align:left}
+.picks button[aria-pressed=true]{border-color:var(--sun);box-shadow:0 6px 16px rgba(0,30,110,.3)}
+.picks img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.picks span{display:block;padding:6px 8px;font-weight:800;font-size:13px;line-height:1.2}
+.dhero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:14px;aspect-ratio:16/9;max-height:360px;width:100%;background:var(--soft)}
+.dhero img{width:100%;height:100%;object-fit:cover;display:block}
+.dhero::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,15,60,.78))}
+.dhero h3{position:absolute;left:16px;bottom:30px;z-index:1;color:#fff;font-size:clamp(26px,5vw,40px)}
+.dhero small{position:absolute;left:16px;bottom:10px;z-index:1;color:#dfe6ff;font-size:12px}
+.dhero small a{color:inherit}
+.thumb{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.credits{font-size:12px;opacity:.85}
+.credits a{color:inherit}
 /* budget */
 .budget{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,30,110,.12)}
 .budget h3{font-size:20px;margin-bottom:4px}
@@ -255,6 +302,7 @@ h2,h3{scroll-margin-top:16px}
     <span class="kick">Based on Proclamation No. 1427</span>
     <h1>Long weekends <span>2027</span>, Philippines</h1>
     <p>Tell it how many leave days you have. It finds the dates to file leave on for the longest breaks around Philippine holidays in 2027.</p>
+    <div class="next" id="next" aria-live="polite"></div>
   </div>
 </header>
 
@@ -267,6 +315,7 @@ h2,h3{scroll-margin-top:16px}
         <output id="n" aria-live="polite">5</output>
         <button id="plus" aria-label="More leave days">+</button>
       </div>
+      <p class="balnote" id="balnote"></p>
     </div>
     <div class="r"><div class="sum" id="sum" aria-live="polite"></div></div>
   </div>
@@ -279,14 +328,18 @@ h2,h3{scroll-margin-top:16px}
     <div class="trip">
       <label>Flying from<select id="from"></select></label>
       <label>Where to?<select id="dest"></select></label>
-      <p>The buttons open Google Flights and Booking.com with your break dates already filled in. You choose and pay on their site.</p>
+      <p>The buttons open Google Flights, Agoda and Booking.com with your break dates already filled in. You choose and pay on their site.</p>
     </div>
+    <div class="picks" id="picks" role="group" aria-label="Pick a place"></div>
+    <figure class="dhero" id="dhero" style="margin:0 0 14px"></figure>
     <div class="budget" id="budget">
       <h3>Trip budget</h3>
-      <p class="note">Rough starting guesses for the place you picked, from 2026 travel guides. Pick a style, or change any number to your own, and every break below updates.</p>
+      <p class="note">Rough starting guesses for the place you picked, from 2026 travel guides. Kids are counted at about 90% fare, 60% food and half tours, sharing their parents’ room (2 kids per room). Pick a style, or change any number to your own, and every break below updates.</p>
+      <div class="tiers" role="group" aria-label="Who is going"><button type="button" data-g="1,0">Solo</button><button type="button" data-g="2,0">Couple</button><button type="button" data-g="2,2">Family of 4</button><button type="button" data-g="2,3">Family of 5</button><button type="button" data-g="6,0">Barkada of 6</button></div>
       <div class="tiers" role="group" aria-label="Travel style"><button type="button" data-t="0">Tipid</button><button type="button" data-t="1">Sakto</button><button type="button" data-t="2">Bongga</button></div>
       <div class="bgrid">
-        <label class="fld">People<input type="number" id="b_ppl" min="1" max="20" inputmode="numeric"></label>
+        <label class="fld">Adults<input type="number" id="b_ppl" name="adults" min="1" max="20" inputmode="numeric"></label>
+        <label class="fld">Kids under 12<input type="number" id="b_kid" name="kids" min="0" max="10" inputmode="numeric"></label>
         <label class="fld">Fare per person, return (₱)<input type="number" id="b_fare" min="0" step="100" inputmode="numeric"></label>
         <label class="fld">Hotel per night (₱)<input type="number" id="b_hotel" min="0" step="100" inputmode="numeric"></label>
         <label class="fld">Food per person a day (₱)<input type="number" id="b_food" min="0" step="50" inputmode="numeric"></label>
@@ -354,9 +407,39 @@ h2,h3{scroll-margin-top:16px}
       <span><i style="outline:2px dashed var(--mut);outline-offset:-2px"></i>Special working day</span>
       <span><i style="background:#7a3fd1"></i>My leave</span>
       <span><i style="box-shadow:inset 0 0 0 3px #d6336c"></i>My occasion</span>
+      <span><i style="background:none;text-decoration:underline 3px var(--sun);font-style:normal;width:auto;height:auto">15</i>Payday (15th and 30th)</span>
     </div>
     <div class="months" id="months"></div>
     <div class="info" id="info" aria-live="polite">Tap a date in the calendar.</div>
+  </div>
+</section>
+
+<section class="sec" id="money">
+  <div class="wrap">
+    <h2>Holiday money</h2>
+    <p class="lead">Uses your monthly pay from My days. Based on DOLE holiday pay rules; check the 2027 labor advisory and your contract before relying on it.</p>
+    <div class="mine">
+      <div class="card">
+        <h3>Working on a holiday?</h3>
+        <div class="row">
+          <label class="fld" style="grid-column:1/-1">Holiday<select id="hp_day" name="holiday"></select></label>
+          <label class="fld">Overtime hours<input type="number" id="hp_ot" name="ot_hours" min="0" max="16" value="0" inputmode="numeric"></label>
+          <label class="chk"><input type="checkbox" id="hp_rest" name="rest_day"> It’s my rest day</label>
+        </div>
+        <div class="res" id="hp_res" aria-live="polite"></div>
+      </div>
+      <div class="card" id="goalcard">
+        <h3>Ipon goal</h3>
+        <div class="goal" id="goal"></div>
+      </div>
+      <div class="card">
+        <h3>13th month pay</h3>
+        <div class="row">
+          <label class="fld">Months worked in 2027<input type="number" id="tm_m" name="months" min="1" max="12" value="12" inputmode="numeric"></label>
+        </div>
+        <div class="res" id="tm_res" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -383,6 +466,7 @@ h2,h3{scroll-margin-top:16px}
   <div class="wrap">
     <p>Dates come from Proclamation No. 1427, s. 2026, signed by the President on September 8, 2026.</p>
     <p>Eid’l Fitr and Eid’l Adha are also regular holidays, but their 2027 dates will be proclaimed separately. They may create extra long weekends, so check again once they are announced.</p>
+    <p class="credits">Photos from Wikimedia Commons, cropped: <a href="https://commons.wikimedia.org/wiki/File:Boracay_White_Beach.png" target="_blank" rel="noopener">Boracay</a> by Jhun Sacapano (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg" target="_blank" rel="noopener">Elnido</a> by Kalithecat00 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Puerto-Princesa_Subterranean_River_National_Park-112012.jpg" target="_blank" rel="noopener">Puerto</a> by Ron Van Oers (CC BY-SA 3.0 igo), <a href="https://commons.wikimedia.org/wiki/File:Coron_island_-_Straight_out_of_a_dream.jpg" target="_blank" rel="noopener">Coron</a> by Nicko Melendres (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cloud_8,_Siargao_Island.jpg" target="_blank" rel="noopener">Siargao</a> by Billy Palatino (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cebu_Cathedral_2024-07-07.jpg" target="_blank" rel="noopener">Cebu</a> by LMP 2001 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG" target="_blank" rel="noopener">Bohol</a> by P199 (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg" target="_blank" rel="noopener">Davao</a> by Wikityrey (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Baguio_city_proper_overlooking_Burnham-Harrison_side_(Baguio_city;_12-04-2022).jpg" target="_blank" rel="noopener">Baguio</a> by Patrickroque01 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Surf%E2%80%99s_up.jpg" target="_blank" rel="noopener">La Union</a> by Psalm91st (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Taal_Lake_and_Volcano,_Tagaytay,_Philippines.jpg" target="_blank" rel="noopener">Tagaytay</a> by Ray in Manila (CC BY 2.0).</p>
     <p>Whether you get paid for a special non-working day depends on your employer’s policy. This is a planning guide, not legal or payroll advice.</p>
   </div>
 </footer>
@@ -432,31 +516,62 @@ function plan(N){
 }
 
 const FROM=["Manila","Clark","Cebu","Davao","Iloilo"];
-const DEST=[["Boracay","Caticlan","Boracay"],["El Nido, Palawan","El Nido","El Nido"],["Puerto Princesa, Palawan","Puerto Princesa","Puerto Princesa"],["Coron, Palawan","Busuanga","Coron"],["Siargao","Siargao","General Luna, Siargao"],["Cebu","Cebu","Cebu City"],["Bohol","Panglao","Panglao, Bohol"],["Davao","Davao","Davao City"],["Baguio (by land)","","Baguio"],["La Union (by land)","","San Juan, La Union"]];
+const DEST=[["Boracay","Caticlan","Boracay"],["El Nido, Palawan","El Nido","El Nido"],["Puerto Princesa, Palawan","Puerto Princesa","Puerto Princesa"],["Coron, Palawan","Busuanga","Coron"],["Siargao","Siargao","General Luna, Siargao"],["Cebu","Cebu","Cebu City"],["Bohol","Panglao","Panglao, Bohol"],["Davao","Davao","Davao City"],["Baguio (by land)","","Baguio"],["La Union (by land)","","San Juan, La Union"],["Tagaytay (by land)","","Tagaytay"]];
+const CR={"boracay": {"artist": "Jhun Sacapano", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach.png"}, "elnido": {"artist": "Kalithecat00", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg"}, "puerto": {"artist": "Ron Van Oers", "lic": "CC BY-SA 3.0 igo", "page": "https://commons.wikimedia.org/wiki/File:Puerto-Princesa_Subterranean_River_National_Park-112012.jpg"}, "coron": {"artist": "Nicko Melendres", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Coron_island_-_Straight_out_of_a_dream.jpg"}, "siargao": {"artist": "Billy Palatino", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cloud_8,_Siargao_Island.jpg"}, "cebu": {"artist": "LMP 2001", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cebu_Cathedral_2024-07-07.jpg"}, "bohol": {"artist": "P199", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG"}, "davao": {"artist": "Wikityrey", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg"}, "baguio": {"artist": "Patrickroque01", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Baguio_city_proper_overlooking_Burnham-Harrison_side_(Baguio_city;_12-04-2022).jpg"}, "launion": {"artist": "Psalm91st", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surf%E2%80%99s_up.jpg"}, "tagaytay": {"artist": "Ray in Manila", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Taal_Lake_and_Volcano,_Tagaytay,_Philippines.jpg"}};
+const IMG=["boracay","elnido","puerto","coron","siargao","cebu","bohol","davao","baguio","launion","tagaytay"];
 let F=0,D=0;
 // rough per-destination guesses in PHP: [fare per person return from Manila, hotel per night (room for 2), food per person/day, local transport per day, tours/extras per person/day]
-const BDEF=[[7000,3500,1200,400,800],[8000,3000,1200,500,1500],[6000,2500,1000,400,1200],[7000,2800,1100,400,1500],[9000,3000,1200,500,1000],[5000,2500,900,400,700],[5500,2500,1000,500,1000],[5500,2200,900,400,600],[1600,2500,900,300,500],[1400,2500,900,300,600]];
+const BDEF=[[7000,3500,1200,400,800],[8000,3000,1200,500,1500],[6000,2500,1000,400,1200],[7000,2800,1100,400,1500],[9000,3000,1200,500,1000],[5000,2500,900,400,700],[5500,2500,1000,500,1000],[5500,2200,900,400,600],[1600,2500,900,300,500],[1400,2500,900,300,600],[600,3000,1000,400,500]];
 const BK=["fare","hotel","food","tr","oth"];
-let BU={ppl:2,ov:{}};try{Object.assign(BU,JSON.parse(localStorage.getItem("lwp-budget")||"{}"))}catch(e){}
+let BU={ppl:2,kid:0,ov:{}};try{Object.assign(BU,JSON.parse(localStorage.getItem("lwp-budget")||"{}"))}catch(e){}
 const TM=[[.75,.5,.55,.7,.4],[1,1,1,1,1],[1.3,2.4,1.9,1.8,2.2]];
 function bvals(){const d=BDEF[D],o=BU.ov[D]||{},t=TM[BU.t==null?1:BU.t],v={};BK.forEach((k,i)=>v[k]=o[k]!=null?o[k]:Math.round(d[i]*t[i]/50)*50);if(o.fare==null&&DEST[D][1]===FROM[F])v.fare=0;return v}
 const PC=["#0038a8","#fcd116","#ce1126","#2aa7d6","#7a3fd1"];
 function paydays(startK){const t=new Date(),out=[];let y=t.getFullYear(),m=t.getMonth();const td=t.getDate(),lim=Date.parse(startK+"T00:00:00Z");
  for(let i=0;i<40;i++){const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();for(const d of[15,Math.min(30,last)]){const tt=Date.UTC(y,m,d);if((y>t.getFullYear()||m>t.getMonth()||d>=td)&&tt<lim)out.push(tt)}m++;if(m>11){m=0;y++}}return out.length}
 let LASTTOT=0;
-function estimate(len){const v=bvals(),p=Math.max(1,BU.ppl|0),nights=Math.max(1,len-1),rooms=Math.ceil(p/2);
- const parts=[["Fare",p*v.fare],["Hotel",v.hotel*nights*rooms],["Food",p*v.food*len],["Transport",v.tr*len],["Tours",p*v.oth*len]];
- const tot=parts.reduce((a,x)=>a+x[1],0);LASTTOT=tot;
- return `<div class="est"><div class="tot">about ₱${Math.round(tot).toLocaleString("en-PH")} <small>for ${p} ${p>1?"people":"person"}, ${len} days, ${nights} night${nights>1?"s":""}</small></div>
+// month index 0-11 -> [level, text]; generic PH pattern from travel guides, with place tweaks
+function season(m){const nm=DEST[D][0];
+ if(/Siargao/.test(nm)&&(m===8||m===9))return ["good","Surf season in Siargao, bigger waves"];
+ if(/Baguio/.test(nm)){if(m===11||m<=1)return ["good","Cool season in Baguio, bring a jacket"];if(m>=5&&m<=9)return ["risk","Rainy season in Baguio, roads can close"];return ["ok","Mild weather in Baguio"]}
+ if(m>=7&&m<=9)return ["risk","Peak typhoon months: check PAGASA before booking"];
+ if(m===5||m===6||m===10)return ["ok","Rainy season: cheaper, but bring rain plans"];
+ if(m>=2&&m<=4)return ["good","Dry and hot summer season, busy and pricier"];
+ return ["good","Dry season: the best weather"]}
+function estimate(len){const v=bvals(),a=Math.max(1,BU.ppl|0),k=Math.max(0,BU.kid|0),p=a+k,nights=Math.max(1,len-1),rooms=Math.max(1,Math.ceil(a/2)+Math.max(0,Math.ceil((k-2*Math.ceil(a/2))/2))),cars=Math.max(1,Math.ceil(p/4));
+ const parts=[["Fare",a*v.fare+k*v.fare*.9],["Hotel",v.hotel*nights*rooms],["Food",(a+k*.6)*v.food*len],["Transport",v.tr*len*cars],["Tours",(a+k*.5)*v.oth*len]];
+ const tot=parts.reduce((s2,x)=>s2+x[1],0);LASTTOT=tot;
+ const who=a+" adult"+(a>1?"s":"")+(k?", "+k+" kid"+(k>1?"s":""):"");
+ const split=a>1?`<span class="each">₱${(Math.ceil(tot/a/10)*10).toLocaleString("en-PH")} per adult</span>`:"";
+ return `<div class="est"><div class="tot">about ₱${Math.round(tot).toLocaleString("en-PH")}${split} <small>for ${who}, ${len} days, ${nights} night${nights>1?"s":""}, ${rooms} room${rooms>1?"s":""}</small></div>
  <div class="parts" aria-hidden="true">${parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${PC[i]}"></i>`).join("")}</div>
  <div class="key">${parts.map((x,i)=>`<span><b style="background:${PC[i]}"></b>${x[0]} ₱${Math.round(x[1]).toLocaleString("en-PH")}</span>`).join("")}</div></div>`}
-function fillBudget(){const v=bvals();$("b_ppl").value=BU.ppl;BK.forEach(k=>$("b_"+k).value=v[k]);document.querySelectorAll(".tiers button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===(BU.t==null?1:BU.t))))}
+function estFor(di,len){const sD=D;D=di;const sv=LASTTOT;estimate(len);const t=LASTTOT;D=sD;LASTTOT=sv;return t}
+function tipsFor(x){const len=x.len,start=days[x.a].t,now=Date.parse(todayK()+"T00:00:00Z"),out=[];
+ const air=DEST[D][1]&&DEST[D][1]!==FROM[F];
+ if(air){const by=start-75*DAY;out.push(by>now?`Book flights by <b>${nice(by)}</b> (about 2 to 3 months ahead) and watch for seat sales.`:`Close to the date: compare fares today, prices usually rise near holidays.`)}
+ let best=-1,bt=Infinity;const cur=estFor(D,len);for(let i=0;i<DEST.length;i++){if(i===D)continue;const t=estFor(i,len);if(t<bt){bt=t;best=i}}
+ if(best>=0&&bt<cur*.85)out.push(`Cheaper idea: <b>${DEST[best][0].split(" (")[0]}</b> at about ₱${Math.round(bt).toLocaleString("en-PH")}, saving ₱${Math.round(cur-bt).toLocaleString("en-PH")}.`);
+ return out.length?`<div class="tips">${out.map(t=>`<div>${t}</div>`).join("")}</div>`:""}
+let GO={};try{GO=JSON.parse(localStorage.getItem("lwp-goal")||"{}")||{}}catch(e){}
+const saveGO=()=>{try{localStorage.setItem("lwp-goal",JSON.stringify(GO))}catch(e){}};
+function renderGoal(){const el=$("goal");
+ if(!GO.amt){el.innerHTML=`<p class="empty" style="margin:0">Tap <b>Make this my ipon goal</b> on any break above. Then log what you save each payday here.</p>`;return}
+ const got=(GO.log||[]).reduce((a,x)=>a+x.v,0),pct=Math.min(100,got/GO.amt*100),left=Math.max(0,GO.amt-got),pd=paydays(GO.start);
+ el.innerHTML=`<div><b>${esc(GO.title)}</b></div><div class="big2">${peso(got)} <small style="font:600 14px Inter;color:var(--mut)">of ${peso(GO.amt)}</small></div>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <p style="margin:0;font-size:14px">${left?`${peso(left)} to go. ${pd?`Save about <b>${peso(Math.ceil(left/pd/50)*50)}</b> each payday (${pd} left).`:""}`:"Goal reached. Enjoy the trip!"}</p>
+ <div class="addrow"><label class="fld">I saved (₱)<input type="number" id="g_add" name="saved" min="0" step="100" inputmode="numeric" placeholder="e.g. 1000"></label><button type="button" class="go" id="g_btn" style="margin:0">Add</button><button type="button" class="goalbtn" id="g_clear" style="margin:0">Remove goal</button></div>`}
+function renderPlace(){
+ $("picks").innerHTML=DEST.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===D}"><img src="images/${IMG[i]}.jpg" alt="" loading="lazy" width="132" height="83"><span>${d[0].split(" (")[0]}</span></button>`).join("");
+ const c=CR[IMG[D]];$("dhero").innerHTML=`<img src="images/${IMG[D]}.jpg" alt="${DEST[D][0].split(" (")[0]}" width="800" height="450"><h3>${DEST[D][0].split(" (")[0]}</h3><small>Photo: <a href="${c.page}" target="_blank" rel="noopener">${esc(c.artist)}</a>, ${c.lic}, cropped</small>`}
+function fillBudget(){renderPlace();const v=bvals();$("b_ppl").value=BU.ppl;$("b_kid").value=BU.kid|0;document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===BU.ppl+","+(BU.kid|0))));BK.forEach(k=>$("b_"+k).value=v[k]);document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===(BU.t==null?1:BU.t))))}
 const enc=encodeURIComponent;
 const AFF={agoda:"",booking:""}; // put affiliate IDs here once approved
 function links(a,b,len,title){
  const [,air,city]=DEST[D],from=FROM[F],place=DEST[D][0].split(" (")[0].split(",")[0];
- const ag=`https://www.agoda.com/search?textToSearch=${enc(city+", Philippines")}&checkIn=${a}&checkOut=${b}&rooms=1&adults=${Math.max(1,BU.ppl|0)}${AFF.agoda?"&cid="+AFF.agoda:""}`;
- const bk=`https://www.booking.com/searchresults.html?ss=${enc(city+", Philippines")}&checkin=${a}&checkout=${b}&group_adults=${Math.max(1,BU.ppl|0)}&no_rooms=1${AFF.booking?"&aid="+AFF.booking:""}`;
+ const ag=`https://www.agoda.com/search?textToSearch=${enc(city+", Philippines")}&checkIn=${a}&checkOut=${b}&rooms=1&adults=${Math.max(1,BU.ppl|0)}${BU.kid?"&children="+BU.kid+"&childAges="+Array(BU.kid|0).fill(8).join(","):""}${AFF.agoda?"&cid="+AFF.agoda:""}`;
+ const bk=`https://www.booking.com/searchresults.html?ss=${enc(city+", Philippines")}&checkin=${a}&checkout=${b}&group_adults=${Math.max(1,BU.ppl|0)}${BU.kid?"&group_children="+BU.kid+Array(BU.kid|0).fill("&age=8").join(""):""}&no_rooms=1${AFF.booking?"&aid="+AFF.booking:""}`;
  const fl=air&&air!==from?`<a href="https://www.google.com/travel/flights?q=${enc(`Flights from ${from} to ${air} on ${a} through ${b}`)}" target="_blank" rel="noopener">Flights</a>`:"";
  return `<div class="acts"><button type="button" class="pri" data-ics="${a}|${b}|${esc(title)}">Add to calendar</button><button type="button" data-share="${esc(title)}">Share</button>${fl}<a href="${ag}" target="_blank" rel="noopener" translate="no">Agoda</a><a href="${bk}" target="_blank" rel="noopener" translate="no">Booking.com</a><small>Prices for ${esc(place)} open in a new tab. Your plan stays here.</small></div>`;
 }
@@ -473,7 +588,9 @@ try{const s=JSON.parse(localStorage.getItem("lwp-trip")||"{}");if(FROM[s.f])F=s.
 $("from").value=F;$("dest").value=D;
 for(const id of["from","dest"])$(id).addEventListener("change",()=>{F=+$("from").value;D=+$("dest").value;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}fillBudget();render()});
 const saveBU=()=>{try{localStorage.setItem("lwp-budget",JSON.stringify(BU))}catch(e){}};
-$("b_ppl").addEventListener("input",()=>{BU.ppl=Math.max(1,Math.min(20,parseInt($("b_ppl").value)||1));saveBU();render()});
+$("b_ppl").addEventListener("input",()=>{BU.ppl=Math.max(1,Math.min(20,parseInt($("b_ppl").value)||1));saveBU();fillBudget();render()});
+$("b_kid").addEventListener("input",()=>{BU.kid=Math.max(0,Math.min(10,parseInt($("b_kid").value)||0));saveBU();fillBudget();render()});
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{const [a,k]=b.dataset.g.split(",").map(Number);BU.ppl=a;BU.kid=k;saveBU();fillBudget();render()}));
 BK.forEach(k=>$("b_"+k).addEventListener("input",()=>{const n=parseFloat($("b_"+k).value);BU.ov[D]=BU.ov[D]||{};if(isNaN(n))delete BU.ov[D][k];else BU.ov[D][k]=Math.max(0,n);saveBU();render()}));
 let N=5;try{const s=parseInt(localStorage.getItem("lwp-n"));if(s>=0&&s<=15)N=s}catch(e){}
 const fromHash=()=>{const m=/^#leave-(\d{1,2})$/.exec(location.hash);if(m&&+m[1]<=15){N=+m[1];return true}return false};fromHash();
@@ -536,35 +653,42 @@ function render(){
  if(location.hash!=="#leave-"+N&&(location.hash===""||/^#leave-/.test(location.hash)))try{history.replaceState(null,"","#leave-"+N)}catch(e){}
  try{localStorage.setItem("lwp-n",N)}catch(e){}
  const P=plan(N),leave=new Set(),brk=new Set(),perMonth=Array(12).fill(0);
- let total=0,used=0;
+ let total=0,usedL=0;
  const cards=P.map(x=>{
   const ds=days.slice(x.a,x.b+1),lv=ds.filter(d=>!d.off);
   lv.forEach(d=>leave.add(d.k));ds.forEach(d=>brk.add(d.k));
   const sm=new Date(days[x.a].t);if(sm.getUTCFullYear()===2027)perMonth[sm.getUTCMonth()]++;else perMonth[0]++;
-  total+=x.len;used+=x.cost;
+  total+=x.len;usedL+=x.cost;
   const hs=[...new Set(ds.filter(d=>d.h&&d.off&&!d.we).map(d=>d.h[1]))].join(", ");
-  return `<div class="bk${x.cost?"":" free"}"><div class="stub"><b>${x.len}</b><small>days off</small></div><div class="body">
-   <div class="r">${nice(days[x.a].t)} to ${nice(days[x.b].t)}</div><div class="h">${hs}</div>
+  const ratio=x.cost?x.len/x.cost:0;
+  return `<div class="bk${x.cost?"":" free"}">${x.cost&&ratio>=2.2?`<span class="badge">Best value: ${ratio.toFixed(1)} days per leave day</span>`:""}<div class="stub"><b>${x.len}</b><small>days off</small></div><div class="body">
+   <div class="r">${nice(days[x.a].t)} to ${nice(days[x.b].t)}</div><div class="h">${hs}</div>${(()=>{const [lv2,tx]=season(new Date(days[x.a].t).getUTCMonth());return `<span class="season ${lv2}">${tx}</span>`})()}
    ${x.cost?`<div class="lv">File ${x.cost} leave day${x.cost>1?"s":""}: ${lv.map(d=>`<mark>${nice(d.t)}</mark>`).join("")}</div>`:`<span class="tag">No leave needed</span>`}
-   ${estimate(x.len)}${(()=>{const pd=paydays(days[x.a].k);return pd>0?`<div class="save">Save <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> every payday (15th and 30th) to afford this, ${pd} payday${pd>1?"s":""} to go.</div>`:""})()}${links(days[x.a].k,key(days[x.b].t+DAY),x.len,(hs?hs+": ":"")+x.len+" days off, "+nice(days[x.a].t)+" to "+nice(days[x.b].t))}</div></div>`});
+   ${estimate(x.len)}${(()=>{const pd=paydays(days[x.a].k);return pd>0?`<div class="save">Save <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> every payday (15th and 30th) to afford this, ${pd} payday${pd>1?"s":""} to go.</div>`:""})()}${tipsFor(x)}<button type="button" class="goalbtn" data-goal="${x.a}|${x.b}">Make this my ipon goal</button>${links(days[x.a].k,key(days[x.b].t+DAY),x.len,(hs?hs+": ":"")+x.len+" days off, "+nice(days[x.a].t)+" to "+nice(days[x.b].t))}</div></div>`});
  $("breaks").innerHTML=cards.join("")||"<p>No breaks found.</p>";
- $("sum").innerHTML=`<b>${total} days off</b>in ${P.length} breaks, using ${used} of your ${N} leave day${N===1?"":"s"}`;
+ $("sum").innerHTML=`<b>${total} days off</b>in ${P.length} breaks, using ${usedL} of your ${N} leave day${N===1?"":"s"}`;
  let html="";const MK=marks();
  for(let m=0;m<12;m++){
   const first=Date.UTC(2027,m,1),pad=new Date(first).getUTCDay(),dim=new Date(Date.UTC(2027,m+1,0)).getUTCDate();
   let g=WD.map(w=>`<div class="w">${w[0]}</div>`).join("")+"<div></div>".repeat(pad);
   for(let d=1;d<=dim;d++){const k=key(Date.UTC(2027,m,d)),x=days.find(z=>z.k===k);
-   const cls=[x.we?"we":"",brk.has(k)?"brk":"",x.h?x.h[0]:"",leave.has(k)?"lv":"",MK.occ.has(k)?"occ":"",MK.tk.has(k)?"tk":""].join(" ");
+   const cls=[x.we?"we":"",brk.has(k)?"brk":"",x.h?x.h[0]:"",leave.has(k)?"lv":"",MK.occ.has(k)?"occ":"",MK.tk.has(k)?"tk":"",(d===15||d===Math.min(30,dim))?"pd":""].join(" ");
    g+=`<button class="${cls}" data-k="${k}" aria-label="${nice(x.t)}${x.h?", "+x.h[1]:""}${leave.has(k)?", file leave":""}">${d}</button>`}
   const tag=perMonth[m]?`<small>${perMonth[m]} break${perMonth[m]>1?"s":""}</small>`:"";
   html+=`<div class="mo"><h3>${MN[m]}${tag}</h3><div class="g">${g}</div></div>`;
  }
  $("months").innerHTML=html;
  renderMine();
+ const tk0=todayK(),nb=P.find(x=>days[x.b].k>=tk0);
+ if(nb){const n0=Math.round((days[nb.a].t-Date.parse(tk0+"T00:00:00Z"))/DAY),nm0=[...new Set(days.slice(nb.a,nb.b+1).filter(d=>d.h&&d.off&&!d.we).map(d=>d.h[1]))][0]||"Long weekend";
+  $("next").innerHTML=n0<=0?`<b>Now</b> ${esc(nm0)} break is on!`:`<b>${n0} day${n0>1?"s":""}</b> to your next long weekend: ${esc(nm0)}`;$("next").style.display=""}else $("next").style.display="none";
+ const vl=Math.max(0,ST.vlc-used("vl"));
+ $("balnote").innerHTML=ST.vlc?`You have ${vl} vacation leave day${vl===1?"":"s"} left.${vl!==N&&vl<=15?` <button type="button" id="usebal">Use ${vl}</button>`:""}`:"";
+ money();
 }
 
 $("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;
-for(const id of["pay","slc","vlc"])$(id).addEventListener("input",()=>{ST[id]=Math.max(0,parseFloat($(id).value)||0);saveMe();renderMine();preview()});
+for(const id of["pay","slc","vlc"])$(id).addEventListener("input",()=>{ST[id]=Math.max(0,parseFloat($(id).value)||0);saveMe();render();preview()});
 for(const id of["ftype","fdate","fdays"])$(id).addEventListener("input",preview);
 $("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("ferr").textContent="Pick a date first.";$("fdate").focus();return}$("ferr").textContent="";
  const e={k,d,name:$("fname").value.trim().slice(0,40)};if(isLeave(k))e.n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
@@ -593,7 +717,29 @@ $("backup").addEventListener("click",()=>{const a=document.createElement("a");a.
 $("restore").addEventListener("change",async()=>{const fl=$("restore").files[0];if(!fl)return;try{const d=JSON.parse(await fl.text());if(!Array.isArray(d.mine))throw 0;
   const ok=d.mine.filter(e=>e&&KIND[e.k]&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>({k:e.k,d:e.d,name:String(e.name||"").slice(0,40),n:isLeave(e.k)?Math.max(1,Math.min(30,e.n|0||1)):undefined,c:e.c>0?Math.round(e.c):undefined,y:e.y|0||undefined}));
   const prev=ME;ME=ok;if(d.set)Object.assign(ST,{pay:+d.set.pay||0,slc:+d.set.slc||0,vlc:+d.set.vlc||0});saveMe();$("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;render();toast("Restored "+ok.length+" item"+(ok.length===1?"":"s")+".",()=>{ME=prev;saveMe();render()})}catch(e){toast("That file isn’t a planner backup.")}$("restore").value=""});
-document.querySelectorAll(".tiers button").forEach(b=>b.addEventListener("click",()=>{BU.t=+b.dataset.t;BU.ov[D]={};saveBU();fillBudget();render()}));
+$("picks").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;D=+b.dataset.d;$("dest").value=D;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}fillBudget();render();b.scrollIntoView({block:"nearest",inline:"nearest"})});
+document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{BU.t=+b.dataset.t;BU.ov[D]={};saveBU();fillBudget();render()}));
+const HOL=Object.entries(H).filter(([k,v])=>k.startsWith("2027")&&v[0]!=="swk");
+$("hp_day").innerHTML=HOL.map(([k,v],i)=>`<option value="${i}">${v[1]} · ${nice(Date.parse(k+"T00:00:00Z"))}</option>`).join("");
+{const tk1=todayK(),ni=HOL.findIndex(([k])=>k>=tk1);if(ni>0)$("hp_day").value=ni}
+$("breaks").addEventListener("click",ev=>{const g=ev.target.closest("button[data-goal]");if(!g)return;const [a,b2]=g.dataset.goal.split("|").map(Number);estimate(b2-a+1);
+ GO={amt:Math.round(LASTTOT/100)*100,title:DEST[D][0].split(" (")[0]+", "+nice(days[a].t)+" to "+nice(days[b2].t),start:days[a].k,log:(GO.log||[])};saveGO();renderGoal();toast("Ipon goal set: "+peso(GO.amt)+".");$("goalcard").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})});
+$("goal").addEventListener("click",ev=>{if(ev.target.id==="g_btn"){const v=parseFloat($("g_add").value);if(v>0){GO.log=(GO.log||[]).concat({d:todayK(),v:Math.round(v)});saveGO();renderGoal();toast("Saved "+peso(v)+". Keep going!")}}
+ if(ev.target.id==="g_clear"){const prev=GO;GO={};saveGO();renderGoal();toast("Goal removed.",()=>{GO=prev;saveGO();renderGoal()})}});
+function money(){renderGoal();const r=rate();
+ const [k,v]=HOL[+$("hp_day").value||0],reg=v[0]==="reg",rest=$("hp_rest").checked,ot=Math.max(0,Math.min(16,parseFloat($("hp_ot").value)||0));
+ const pct=reg?(rest?260:200):(rest?150:130),otp=pct*1.3;
+ if(!r){$("hp_res").innerHTML=`<p style="margin:0">Add your monthly pay in My days to see your holiday pay.</p>`;$("tm_res").innerHTML=$("hp_res").innerHTML;return}
+ const base=r*pct/100,otPay=ot*(r/8)*otp/100,tot=base+otPay;
+ $("hp_res").innerHTML=`<div class="big2">${peso(tot)}</div><p>If you work ${v[1]} (${reg?"regular holiday":"special non-working day"}${rest?", on your rest day":""}): ${pct}% of your ${peso(r)} daily pay${ot?`, plus ${ot} overtime hour${ot>1?"s":""} at ${Math.round(otp)}% (${peso(otPay)})`:""}.</p><p>If you don’t work: ${reg?`you still get ${peso(r)} (100%).`:"no work, no pay, unless your company pays it."}</p>`;
+ const m=Math.max(1,Math.min(12,parseInt($("tm_m").value)||12)),tm=ST.pay*m/12;
+ let dec=0;for(const e of ME){const nk=nextOf(e,"2027-12-01");if(e.c&&nk&&nk.startsWith("2027-12"))dec+=e.c}
+ const unusedV=Math.max(0,ST.vlc-used("vl"));
+ $("tm_res").innerHTML=`<div class="big2">${peso(tm)}</div><p>Monthly basic pay × ${m} ÷ 12. Your employer must pay it on or before December 24.</p>${dec?`<p>After your December plans (${peso(dec)}), about <b>${peso(tm-dec)}</b> is left.</p>`:""}${unusedV&&r?`<p>Unused leave: ${unusedV} day${unusedV>1?"s":""} worth about <b>${peso(unusedV*r)}</b> if your company converts leave to cash. By law, up to 5 days of service incentive leave can be.</p>`:""}`;
+}
+for(const id of["hp_day","hp_ot","hp_rest","tm_m"])$(id).addEventListener("input",money);
+$("hp_rest").addEventListener("change",money);
+$("balnote").addEventListener("click",ev=>{if(ev.target.id==="usebal"){N=Math.max(0,Math.min(15,Math.max(0,ST.vlc-used("vl"))));render()}});
 $("minus").addEventListener("click",()=>{if(N>0){N--;render()}});
 $("plus").addEventListener("click",()=>{if(N<15){N++;render()}});
 $("months").addEventListener("click",e=>{

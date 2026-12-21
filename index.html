@@ -601,7 +601,7 @@ const saveBU=()=>{try{localStorage.setItem("lwp-budget",JSON.stringify(BU))}catc
 $("b_ppl").addEventListener("input",()=>{BU.ppl=Math.max(1,Math.min(20,parseInt($("b_ppl").value)||1));saveBU();fillBudget();render()});
 $("b_kid").addEventListener("input",()=>{BU.kid=Math.max(0,Math.min(10,parseInt($("b_kid").value)||0));saveBU();fillBudget();render()});
 document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{const [a,k]=b.dataset.g.split(",").map(Number);BU.ppl=a;BU.kid=k;saveBU();fillBudget();render()}));
-BK.forEach(k=>$("b_"+k).addEventListener("input",()=>{const n=parseFloat($("b_"+k).value);BU.ov[D]=BU.ov[D]||{};if(isNaN(n))delete BU.ov[D][k];else BU.ov[D][k]=Math.max(0,n);saveBU();render()}));
+BK.forEach(k=>$("b_"+k).addEventListener("input",()=>{const n=parseFloat($("b_"+k).value);BU.ov[D]=BU.ov[D]||{};if(isNaN(n))delete BU.ov[D][k];else BU.ov[D][k]=Math.max(0,Math.min(500000,n));saveBU();render()}));
 let N=5;try{const s=parseInt(localStorage.getItem("lwp-n"));if(s>=0&&s<=15)N=s}catch(e){}
 const fromHash=()=>{const m=/^#leave-(\d{1,2})$/.exec(location.hash);if(m&&+m[1]<=15){N=+m[1];return true}return false};fromHash();
 addEventListener("hashchange",()=>{if(fromHash())render()});
@@ -718,7 +718,8 @@ function toast(msg,undo){$("toastT").textContent=msg;$("toastB").style.display=u
 $("toastB").addEventListener("click",()=>{if(toast.u)toast.u();$("toast").classList.remove("on")});
 $("breaks").addEventListener("click",async ev=>{const c=ev.target.closest("button[data-ics]");if(c){const [a,b,t]=c.dataset.ics.split("|");const lv=[...c.closest(".bk").querySelectorAll(".lv mark")].map(m=>m.textContent);icsFile([{s:a,e:b,t:"Long weekend: "+t,a:14,am:lv.length?"File your leave for: "+lv.join(", "):"Long weekend coming up"}],"long-weekend-"+a+".ics");toast("Calendar file made. Open it to add the break.");return}
  const sh=ev.target.closest("button[data-share]");if(sh){const url=location.href.split("#")[0]+"#leave-"+N,text="My 2027 long weekend plan: "+sh.dataset.share;
-  try{if(navigator.share){await navigator.share({title:"2027 Long Weekend Planner Philippines",text,url})}else{await navigator.clipboard.writeText(text+" "+url);toast("Link copied. Paste it in Messenger or Facebook.")}}catch(e){}}});
+  const copy=async()=>{try{await navigator.clipboard.writeText(text+" "+url);toast("Link copied. Paste it in Messenger or Facebook.")}catch(e2){prompt("Copy this link:",url)}};
+  try{if(navigator.share){await navigator.share({title:"2027 Long Weekend Planner Philippines",text,url})}else await copy()}catch(e){if(e&&e.name!=="AbortError")await copy()}}});
 $("icsAll").addEventListener("click",()=>{if(!ME.length){toast("Add a birthday or leave day first.");return}
  const evs=ME.map(e=>{if(isLeave(e.k)){const ds=spread(e.d,e.n);return {s:ds[0]||e.d,e:nextDay(ds[ds.length-1]||e.d),t:label(e)+(e.n>1?" ("+e.n+" days)":""),a:1}}
   const k=(e.k==="oc")?e.d:nextOf(e,todayK())||e.d;return {s:k,e:nextDay(k),t:label(e)+(e.c?" · budget "+peso(e.c):""),r:e.k!=="oc",a:3}});

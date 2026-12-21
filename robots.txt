@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://markyanoria41-hub.github.io/ph-long-weekend-2027/sitemap.xml

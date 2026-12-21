@@ -178,7 +178,7 @@ h2,h3{scroll-margin-top:16px}
 .tips b{color:var(--red)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tips b{color:#ff7d8a}}
 :root[data-theme=dark] .tips b{color:#ff7d8a}
-.badge{position:absolute;top:10px;right:10px;background:var(--sun);color:#111;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.badge{display:inline-block;margin:0 0 6px;background:var(--sun);color:#111;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
 .goalbtn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--blue);background:none;color:var(--blue);font-weight:800;font-size:14px}
 :root[data-theme=dark] .goalbtn{color:var(--sun);border-color:var(--sun)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .goalbtn{color:var(--sun);border-color:var(--sun)}}
@@ -498,6 +498,8 @@ h2,h3{scroll-margin-top:16px}
 {
 let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="tl"||q==="en"){localStorage.setItem("lwp-lang",q);return q}return localStorage.getItem("lwp-lang")||"en"}catch(e){return "en"}})();
 const L=(en,tl)=>LANG==="tl"?tl:en;
+const HN_TL={"Araw ng Kagitingan": "Araw ng Kagitingan", "Bonifacio Day": "Araw ni Bonifacio", "Christmas Day": "Pasko", "Good Friday": "Biyernes Santo", "Independence Day": "Araw ng Kalayaan", "Labor Day": "Araw ng Paggawa", "Maundy Thursday": "Huwebes Santo", "National Heroes Day": "Araw ng mga Bayani", "New Year’s Day": "Bagong Taon", "Rizal Day": "Araw ni Rizal", "All Saints’ Day": "Undas (Todos los Santos)", "All Souls’ Day": "Araw ng mga Kaluluwa", "Black Saturday": "Sabado de Gloria", "Chinese New Year": "Chinese New Year", "Christmas Eve": "Bisperas ng Pasko", "Feast of the Immaculate Conception of Mary": "Kapistahan ng Immaculada Concepcion", "Last Day of the Year": "Bisperas ng Bagong Taon", "Ninoy Aquino Day": "Araw ni Ninoy Aquino", "EDSA People Power Revolution Anniversary": "Anibersaryo ng EDSA People Power"};
+const hn=n=>L(n,HN_TL[n]||n);
 const H={
  "2026-12-30":["reg","Rizal Day"],"2026-12-31":["spc","Last Day of the Year"],
  "2027-01-01":["reg","New Year’s Day"],"2027-02-06":["spc","Chinese New Year"],
@@ -693,9 +695,9 @@ function render(){
   lv.forEach(d=>leave.add(d.k));ds.forEach(d=>brk.add(d.k));
   const sm=new Date(days[x.a].t);if(sm.getUTCFullYear()===2027)perMonth[sm.getUTCMonth()]++;else perMonth[0]++;
   total+=x.len;usedL+=x.cost;
-  const hs=[...new Set(ds.filter(d=>d.h&&d.off&&!d.we).map(d=>d.h[1]))].join(", ");
+  const hs=[...new Set(ds.filter(d=>d.h&&d.off&&!d.we).map(d=>hn(d.h[1])))].join(", ");
   const ratio=x.cost?x.len/x.cost:0;
-  return `<div class="bk${x.cost?"":" free"}">${x.cost&&ratio>=2.2?`<span class="badge">${L(`Best value: ${ratio.toFixed(1)} days per leave day`,`Sulit: ${ratio.toFixed(1)} araw kada leave`)}</span>`:""}<div class="stub"><b>${x.len}</b><small>${L("days off","araw off")}</small></div><div class="body">
+  return `<div class="bk${x.cost?"":" free"}"><div class="stub"><b>${x.len}</b><small>${L("days off","araw off")}</small></div><div class="body">${x.cost&&ratio>=2.2?`<span class="badge">${L(`Best value: ${ratio.toFixed(1)} days per leave day`,`Sulit: ${ratio.toFixed(1)} araw kada leave`)}</span>`:""}
    <div class="r">${nice(days[x.a].t)} ${L("to","hanggang")} ${nice(days[x.b].t)}</div><div class="h">${hs}</div>${(()=>{const [lv2,tx]=season(new Date(days[x.a].t).getUTCMonth());return `<span class="season ${lv2}">${tx}</span>`})()}
    ${x.cost?`<div class="lv">${L(`File ${x.cost} leave day${x.cost>1?"s":""}`,`Mag-file ng ${x.cost} leave`)}: ${lv.map(d=>`<mark>${nice(d.t)}</mark>`).join("")}</div>`:`<span class="tag">${L("No leave needed","Walang leave na kailangan")}</span>`}
    ${estimate(x.len)}${(()=>{const pd=paydays(days[x.a].k);return pd>0?`<div class="save">${L(`Save <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> every payday (15th and 30th) to afford this, ${pd} payday${pd>1?"s":""} to go.`,`Mag-ipon ng <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> tuwing sweldo (15 at 30) para kayanin ito, ${pd} sweldo pa bago ang biyahe.`)}</div>`:""})()}${tipsFor(x)}<button type="button" class="goalbtn" data-goal="${x.a}|${x.b}">${L("Make this my ipon goal","Gawin kong ipon goal")}</button>${links(days[x.a].k,key(days[x.b].t+DAY),x.len,(hs?hs+": ":"")+x.len+L(" days off, "," araw off, ")+nice(days[x.a].t)+L(" to "," hanggang ")+nice(days[x.b].t))}</div></div>`});
@@ -707,14 +709,14 @@ function render(){
   let g=WD.map(w=>`<div class="w">${w[0]}</div>`).join("")+"<div></div>".repeat(pad);
   for(let d=1;d<=dim;d++){const k=key(Date.UTC(2027,m,d)),x=days.find(z=>z.k===k);
    const cls=[x.we?"we":"",brk.has(k)?"brk":"",x.h?x.h[0]:"",leave.has(k)?"lv":"",MK.occ.has(k)?"occ":"",MK.tk.has(k)?"tk":"",(d===15||d===Math.min(30,dim))?"pd":""].join(" ");
-   g+=`<button class="${cls}" data-k="${k}" aria-label="${nice(x.t)}${x.h?", "+x.h[1]:""}${leave.has(k)?", file leave":""}">${d}</button>`}
+   g+=`<button class="${cls}" data-k="${k}" aria-label="${nice(x.t)}${x.h?", "+hn(x.h[1]):""}${leave.has(k)?", file leave":""}">${d}</button>`}
   const tag=perMonth[m]?`<small>${perMonth[m]} break${perMonth[m]>1&&LANG!=="tl"?"s":""}</small>`:"";
   html+=`<div class="mo"><h3>${MN[m]}${tag}</h3><div class="g">${g}</div></div>`;
  }
  $("months").innerHTML=html;
  renderMine();
  const tk0=todayK(),nb=P.find(x=>days[x.b].k>=tk0);
- if(nb){const n0=Math.round((days[nb.a].t-Date.parse(tk0+"T00:00:00Z"))/DAY),nm0=[...new Set(days.slice(nb.a,nb.b+1).filter(d=>d.h&&d.off&&!d.we).map(d=>d.h[1]))][0]||"Long weekend";
+ if(nb){const n0=Math.round((days[nb.a].t-Date.parse(tk0+"T00:00:00Z"))/DAY),nm0=[...new Set(days.slice(nb.a,nb.b+1).filter(d=>d.h&&d.off&&!d.we).map(d=>hn(d.h[1])))][0]||"Long weekend";
   $("next").innerHTML=n0<=0?L(`<b>Now</b> ${esc(nm0)} break is on!`,`<b>Ngayon na</b> ang ${esc(nm0)} break!`):L(`<b>${n0} day${n0>1?"s":""}</b> to your next long weekend: ${esc(nm0)}`,`<b>${n0} araw</b> na lang bago ang susunod mong long weekend: ${esc(nm0)}`);$("next").style.display=""}else $("next").style.display="none";
  const vl=Math.max(0,ST.vlc-used("vl"));
  $("balnote").innerHTML=ST.vlc?L(`You have ${vl} vacation leave day${vl===1?"":"s"} left.`,`May ${vl} vacation leave ka pa.`)+(vl!==N&&vl<=15?` <button type="button" id="usebal">${L("Use","Gamitin ang")} ${vl}</button>`:""):"";
@@ -782,7 +784,7 @@ $("months").addEventListener("click",e=>{
  const b=e.target.closest("button[data-k]");if(!b)return;
  const x=days.find(z=>z.k===b.dataset.k),lv=b.classList.contains("lv"),br=b.classList.contains("brk");
  let s=nice(x.t)+": ";
- if(x.h)s+=x.h[1]+" ("+L(TYPE[x.h[0]],TYPE_TL[x.h[0]])+")";else if(lv)s+=L("file leave on this day","mag-file ng leave sa araw na ito");else if(x.we)s+="weekend";else s+=L("regular workday","regular na pasok");
+ if(x.h)s+=hn(x.h[1])+" ("+L(TYPE[x.h[0]],TYPE_TL[x.h[0]])+")";else if(lv)s+=L("file leave on this day","mag-file ng leave sa araw na ito");else if(x.we)s+="weekend";else s+=L("regular workday","regular na pasok");
  if(x.h&&lv)s+=L(". File leave on this day",". Mag-file ng leave sa araw na ito");
  if(br&&!lv&&!x.h)s+=L(", part of a break",", parte ng break");
  const MK=marks();if(MK.occ.has(x.k))s+=". "+MK.occ.get(x.k).join(", ");if(MK.tk.has(x.k))s+=L(". Your leave: ",". Leave mo: ")+MK.tk.get(x.k);

@@ -6,6 +6,7 @@
 <title>2027 Long Weekend Planner Philippines: Best Leave Dates</title>
 <meta name="description" content="Plan your 2027 long weekends in the Philippines. Enter your leave days and see exactly which dates to file leave for the longest breaks, then find flights and hotels.">
 <meta name="theme-color" content="#0038a8">
+<script>try{const t=localStorage.getItem("lwp-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://markyanoria41-hub.github.io/ph-long-weekend-2027/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -37,6 +38,14 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8e6,#071134);--ink:light-dark(#0c1535,#eef1fb);--mut:light-dark(#5a6382,#a6aecb);--blue:#0038a8;--deep:#002577;--red:#ce1126;--sun:#fcd116;--line:light-dark(#eadfc2,#24305a);--card:light-dark(#ffffff,#101b47);--soft:light-dark(#dbe5ff,#22337a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] .sum b{color:var(--sun)}
+:root[data-theme=dark] .body .h{color:#ff7d8a}
+:root[data-theme=dark] .save b{color:var(--sun)}
+:root[data-theme=dark] .each{color:var(--sun)}
+:root[data-theme=dark] .res .big2{color:var(--sun)}
+:root[data-theme=dark] .goalbtn{color:var(--sun);border-color:var(--sun)}
+:root[data-theme=dark] .goal .big2{color:var(--sun)}
+.thm{width:44px;padding:0!important;font-size:20px!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-bottom:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -167,6 +176,8 @@ h2,h3{scroll-margin-top:16px}
 .tips{display:grid;gap:6px;margin-top:8px;font-size:14px}
 .tips div{background:var(--bg);border-radius:10px;padding:7px 10px}
 .tips b{color:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tips b{color:#ff7d8a}}
+:root[data-theme=dark] .tips b{color:#ff7d8a}
 .badge{position:absolute;top:10px;right:10px;background:var(--sun);color:#111;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
 .goalbtn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--blue);background:none;color:var(--blue);font-weight:800;font-size:14px}
 :root[data-theme=dark] .goalbtn{color:var(--sun);border-color:var(--sun)}
@@ -275,7 +286,7 @@ h2,h3{scroll-margin-top:16px}
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB" data-tl="Ibalik">Undo</button></div>
 
 <header class="top">
-  <div class="tbar"><button class="lang" id="lang" type="button" aria-label="Switch language / Palitan ang wika">Taglish</button><button class="inst" id="inst" type="button" data-tl="I-install ang app">Install app</button></div>
+  <div class="tbar"><button class="lang thm" id="thm" type="button" aria-label="Dark mode">🌙</button><button class="lang" id="lang" type="button" aria-label="Switch language / Palitan ang wika">Taglish</button><button class="inst" id="inst" type="button" data-tl="I-install ang app">Install app</button></div>
   <div class="tip" id="tip" role="status" data-tl="Sa iPhone: i-tap ang Share button, tapos &lt;b&gt;Add to Home Screen&lt;/b&gt;.">On iPhone: tap the Share button, then <b>Add to Home Screen</b>.</div>
   <svg class="sunb" viewBox="-110 -110 220 220" aria-hidden="true">
     <g fill="#fcd116">
@@ -784,10 +795,14 @@ function applyLang(){
  $("lang").textContent=LANG==="tl"?"English":"Taglish";
  document.title=L("2027 Long Weekend Planner Philippines: Best Leave Dates","2027 Long Weekend Planner Pilipinas: Kailan Mag-file ng Leave");
 }
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+const paintThm=()=>{const d=isDark();$("thm").textContent=d?"☀️":"🌙";$("thm").setAttribute("aria-label",d?L("Light mode","Light mode"):L("Dark mode","Dark mode"))};
+paintThm();matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",paintThm);
+$("thm").addEventListener("click",()=>{const t=isDark()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("lwp-theme",t)}catch(e){}paintThm()});
 applyLang();
 $("lang").addEventListener("click",()=>{LANG=LANG==="tl"?"en":"tl";try{localStorage.setItem("lwp-lang",LANG)}catch(e){}
  try{const u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u)}catch(e){}
- applyLang();fillDest();fillBudget();render();preview();toast(L("Switched to English.","Taglish na tayo!"))});
+ applyLang();paintThm();fillDest();fillBudget();render();preview();toast(L("Switched to English.","Taglish na tayo!"))});
 hot?.snapshot?.(()=>({n:N,f:F,d:D}));
 const start=d=>{if(!fromHash()&&d&&d.n>=0&&d.n<=15)N=d.n;if(d&&FROM[d.f])F=d.f;if(d&&DEST[d.d])D=d.d;$("from").value=F;$("dest").value=D;fillBudget();render()};
 hot?.ready?hot.ready(start):start(hot?.data??{});

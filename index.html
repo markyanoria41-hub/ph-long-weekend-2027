@@ -112,11 +112,23 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
 .book a:hover{filter:brightness(1.1);text-decoration:underline}
 
 
+/* budget */
+.budget{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,30,110,.12)}
+.budget h3{font-size:20px;margin-bottom:4px}
+.budget .note{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.bgrid{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px 12px}
+.est{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.est .tot{font:900 22px/1.1 Archivo,sans-serif;color:var(--ink)}
+.est .tot small{font:600 13px Inter,sans-serif;color:var(--mut)}
+.est .parts{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.est .parts i{display:block;height:100%}
+.est .key{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px}
+.est .key b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:0}
 /* my days */
 .mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,30,110,.12)}
 .card h3{font-size:22px;margin-bottom:12px}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.row{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .fld{display:grid;gap:4px;font-size:14px;font-weight:700}
 .fld input,.fld select{font:inherit;font-size:16px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
 .fld input:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
@@ -243,6 +255,18 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
       <label>Where to?<select id="dest"></select></label>
       <p>The buttons open Google Flights and Booking.com with your break dates already filled in. You choose and pay on their site.</p>
     </div>
+    <div class="budget" id="budget">
+      <h3>Trip budget</h3>
+      <p class="note">Rough starting guesses for the place you picked. Change any number to your own and every break below updates.</p>
+      <div class="bgrid">
+        <label class="fld">People<input type="number" id="b_ppl" min="1" max="20" inputmode="numeric"></label>
+        <label class="fld">Fare per person, return (₱)<input type="number" id="b_fare" min="0" step="100" inputmode="numeric"></label>
+        <label class="fld">Hotel per night (₱)<input type="number" id="b_hotel" min="0" step="100" inputmode="numeric"></label>
+        <label class="fld">Food per person a day (₱)<input type="number" id="b_food" min="0" step="50" inputmode="numeric"></label>
+        <label class="fld">Local transport a day (₱)<input type="number" id="b_tr" min="0" step="50" inputmode="numeric"></label>
+        <label class="fld">Tours and extras per person a day (₱)<input type="number" id="b_oth" min="0" step="50" inputmode="numeric"></label>
+      </div>
+    </div>
     <div class="breaks" id="breaks"></div>
   </div>
 </section>
@@ -260,12 +284,14 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
           <label class="fld">Date<input type="date" id="fdate" required></label>
           <label class="fld" id="fdaysw">Workdays off<input type="number" id="fdays" min="1" max="30" value="1" inputmode="numeric"></label>
           <label class="fld">Name or note<input id="fname" maxlength="40" placeholder="e.g. Mum…" autocomplete="off"></label>
+          <label class="fld" style="grid-column:1/-1">Spending (₱), optional<input type="number" id="fspend" min="0" step="100" inputmode="numeric" placeholder="Gift, food, check-up, medicine…"></label>
         </div>
         <button class="go" type="submit">Add</button>
         <p class="cost" id="fcost" aria-live="polite"></p>
       </form>
       <div class="card">
         <h3>Coming up</h3>
+        <p class="cost" id="spend30" style="margin:-4px 0 10px"></p>
         <ul class="up" id="up"></ul>
       </div>
       <div class="card">
@@ -356,6 +382,19 @@ function plan(N){
 const FROM=["Manila","Clark","Cebu","Davao","Iloilo"];
 const DEST=[["Boracay","Caticlan","Boracay"],["El Nido, Palawan","El Nido","El Nido"],["Puerto Princesa, Palawan","Puerto Princesa","Puerto Princesa"],["Coron, Palawan","Busuanga","Coron"],["Siargao","Siargao","General Luna, Siargao"],["Cebu","Cebu","Cebu City"],["Bohol","Panglao","Panglao, Bohol"],["Davao","Davao","Davao City"],["Baguio (by land)","","Baguio"],["La Union (by land)","","San Juan, La Union"]];
 let F=0,D=0;
+// rough per-destination guesses in PHP: [fare per person return from Manila, hotel per night (room for 2), food per person/day, local transport per day, tours/extras per person/day]
+const BDEF=[[7000,3500,1200,400,800],[8000,3000,1200,500,1500],[6000,2500,1000,400,1200],[7000,2800,1100,400,1500],[9000,3000,1200,500,1000],[5000,2500,900,400,700],[5500,2500,1000,500,1000],[5500,2200,900,400,600],[1600,2500,900,300,500],[1400,2500,900,300,600]];
+const BK=["fare","hotel","food","tr","oth"];
+let BU={ppl:2,ov:{}};try{Object.assign(BU,JSON.parse(localStorage.getItem("lwp-budget")||"{}"))}catch(e){}
+function bvals(){const d=BDEF[D],o=BU.ov[D]||{},v={};BK.forEach((k,i)=>v[k]=o[k]!=null?o[k]:d[i]);if(o.fare==null&&DEST[D][1]===FROM[F])v.fare=0;return v}
+const PC=["#0038a8","#fcd116","#ce1126","#2aa7d6","#7a3fd1"];
+function estimate(len){const v=bvals(),p=Math.max(1,BU.ppl|0),nights=Math.max(1,len-1),rooms=Math.ceil(p/2);
+ const parts=[["Fare",p*v.fare],["Hotel",v.hotel*nights*rooms],["Food",p*v.food*len],["Transport",v.tr*len],["Tours",p*v.oth*len]];
+ const tot=parts.reduce((a,x)=>a+x[1],0);
+ return `<div class="est"><div class="tot">about ₱${Math.round(tot).toLocaleString("en-PH")} <small>for ${p} ${p>1?"people":"person"}, ${len} days, ${nights} night${nights>1?"s":""}</small></div>
+ <div class="parts" aria-hidden="true">${parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${PC[i]}"></i>`).join("")}</div>
+ <div class="key">${parts.map((x,i)=>`<span><b style="background:${PC[i]}"></b>${x[0]} ₱${Math.round(x[1]).toLocaleString("en-PH")}</span>`).join("")}</div></div>`}
+function fillBudget(){const v=bvals();$("b_ppl").value=BU.ppl;BK.forEach(k=>$("b_"+k).value=v[k])}
 const enc=encodeURIComponent;
 function links(a,b){
  const [,air,city]=DEST[D],from=FROM[F];
@@ -368,7 +407,10 @@ $("from").innerHTML=FROM.map((f,i)=>`<option value="${i}">${f}</option>`).join("
 $("dest").innerHTML=DEST.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join("");
 try{const s=JSON.parse(localStorage.getItem("lwp-trip")||"{}");if(FROM[s.f])F=s.f;if(DEST[s.d])D=s.d}catch(e){}
 $("from").value=F;$("dest").value=D;
-for(const id of["from","dest"])$(id).addEventListener("change",()=>{F=+$("from").value;D=+$("dest").value;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}render()});
+for(const id of["from","dest"])$(id).addEventListener("change",()=>{F=+$("from").value;D=+$("dest").value;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}fillBudget();render()});
+const saveBU=()=>{try{localStorage.setItem("lwp-budget",JSON.stringify(BU))}catch(e){}};
+$("b_ppl").addEventListener("input",()=>{BU.ppl=Math.max(1,Math.min(20,parseInt($("b_ppl").value)||1));saveBU();render()});
+BK.forEach(k=>$("b_"+k).addEventListener("input",()=>{const n=parseFloat($("b_"+k).value);BU.ov[D]=BU.ov[D]||{};if(isNaN(n))delete BU.ov[D][k];else BU.ov[D][k]=Math.max(0,n);saveBU();render()}));
 let N=5;try{const s=parseInt(localStorage.getItem("lwp-n"));if(s>=0&&s<=15)N=s}catch(e){}
 const fromHash=()=>{const m=/^#leave-(\d{1,2})$/.exec(location.hash);if(m&&+m[1]<=15){N=+m[1];return true}return false};fromHash();
 addEventListener("hashchange",()=>{if(fromHash())render()});
@@ -412,12 +454,14 @@ function renderMine(){
  $("up").innerHTML=ups.length?ups.map(({e,k})=>{const n=Math.round((Date.parse(k+"T00:00:00Z")-tday)/DAY);
   const when=n===0?"Today!":n===1?"Tomorrow":"in "+n+" days";
   let extra="";if(e.k==="bd"||e.k==="an"){const yrs=e.y?(+k.slice(0,4))-e.y:0;extra=(yrs>0?" · turns "+yrs:"")+(offDay(k)?" · a day off":" · a workday, file leave?")}
-  return `<li class="${e.k}${n<=7?" soon":""}"><div class="n">${n}<small>${n===0?"today":n===1?"day":"days"}</small></div><div><div class="t">${esc(label(e))}</div><div class="s">${when} · ${longD(k)}${extra}</div></div></li>`}).join(""):`<li class="empty" style="display:block;background:none;padding:0">Nothing yet. Add a birthday, like your mum’s, and it will count down here.</li>`;
+  return `<li class="${e.k}${n<=7?" soon":""}"><div class="n">${n}<small>${n===0?"today":n===1?"day":"days"}</small></div><div><div class="t">${esc(label(e))}</div><div class="s">${when} · ${longD(k)}${extra}${e.c?" · spend "+peso(e.c):""}</div></div></li>`}).join(""):`<li class="empty" style="display:block;background:none;padding:0">Nothing yet. Add a birthday, like your mum’s, and it will count down here.</li>`;
+ {let tot=0,cnt=0;for(const {e,k} of ME.map(e=>({e,k:nextOf(e,tk)})).filter(x=>x.k)){const n=(Date.parse(k+"T00:00:00Z")-tday)/DAY;if(n<=30&&e.c){tot+=e.c;cnt++}}
+  $("spend30").innerHTML=tot?`Set aside <b>${peso(tot)}</b> for the next 30 days.`:"";}
  const r=rate(),parts=[["sl","Sick leave",ST.slc],["vl","Vacation leave",ST.vlc]];let lost=0;
  $("bal").innerHTML=parts.map(([k,nm,cr])=>{const u=used(k),over=Math.max(0,u-cr);lost+=over;const pct=cr?Math.min(100,u/cr*100):(u?100:0);
   return `<div class="meter">${nm}: ${u} used of ${cr}${over?`, <span style="color:var(--red)">${over} unpaid</span>`:""}<div class="bar${over?" over":""}"><i style="width:${pct}%"></i></div></div>`}).join("")+
   (r?`<div class="meter">About ${peso(r)} pay per workday${lost?`<span class="big">${peso(lost*r)}</span>lost to unpaid leave so far`:""}</div>`:`<div class="meter" style="color:var(--mut)">Add your monthly pay to see what unpaid days cost.</div>`);
- $("list").innerHTML=ME.slice().sort((a,b)=>a.d<b.d?-1:1).map(e=>`<li><span><b>${esc(label(e))}</b> · ${longD(e.d)}${isLeave(e.k)?" · "+e.n+" workday"+(e.n>1?"s":""):(e.k==="oc"?"":" · every year")}</span><button type="button" data-del="${ME.indexOf(e)}" aria-label="Remove ${esc(label(e))}">✕</button></li>`).join("");
+ $("list").innerHTML=ME.slice().sort((a,b)=>a.d<b.d?-1:1).map(e=>`<li><span><b>${esc(label(e))}</b> · ${longD(e.d)}${isLeave(e.k)?" · "+e.n+" workday"+(e.n>1?"s":""):(e.k==="oc"?"":" · every year")}${e.c?" · "+peso(e.c):""}</span><button type="button" data-del="${ME.indexOf(e)}" aria-label="Remove ${esc(label(e))}">✕</button></li>`).join("");
 }
 function preview(){const k=$("ftype").value,d=$("fdate").value,n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
  $("fdaysw").style.display=isLeave(k)?"":"none";
@@ -438,7 +482,7 @@ function render(){
   return `<div class="bk${x.cost?"":" free"}"><div class="stub"><b>${x.len}</b><small>days off</small></div><div class="body">
    <div class="r">${nice(days[x.a].t)} to ${nice(days[x.b].t)}</div><div class="h">${hs}</div>
    ${x.cost?`<div class="lv">File ${x.cost} leave day${x.cost>1?"s":""}: ${lv.map(d=>`<mark>${nice(d.t)}</mark>`).join("")}</div>`:`<span class="tag">No leave needed</span>`}
-   ${links(days[x.a].k,days[x.b].k)}</div></div>`});
+   ${estimate(x.len)}${links(days[x.a].k,days[x.b].k)}</div></div>`});
  $("breaks").innerHTML=cards.join("")||"<p>No breaks found.</p>";
  $("sum").innerHTML=`<b>${total} days off</b>in ${P.length} breaks, using ${used} of your ${N} leave day${N===1?"":"s"}`;
  let html="";const MK=marks();
@@ -461,6 +505,7 @@ for(const id of["ftype","fdate","fdays"])$(id).addEventListener("input",preview)
 $("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("fdate").focus();return}
  const e={k,d,name:$("fname").value.trim().slice(0,40)};if(isLeave(k))e.n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
  if(k==="bd"&&+d.slice(0,4)<+todayK().slice(0,4))e.y=+d.slice(0,4);
+ const sp=parseFloat($("fspend").value);if(sp>0)e.c=Math.round(sp);$("fspend").value="";
  ME.push(e);saveMe();$("fname").value="";$("fcost").textContent="Added: "+label(e)+".";render()});
 $("list").addEventListener("click",ev=>{const b=ev.target.closest("button[data-del]");if(!b)return;const e=ME[+b.dataset.del];if(e&&confirm("Remove "+label(e)+"?")){ME.splice(+b.dataset.del,1);saveMe();render()}});
 preview();
@@ -477,7 +522,7 @@ $("months").addEventListener("click",e=>{
  $("info").textContent=s+".";
 });
 hot?.snapshot?.(()=>({n:N,f:F,d:D}));
-const start=d=>{if(!fromHash()&&d&&d.n>=0&&d.n<=15)N=d.n;if(d&&FROM[d.f])F=d.f;if(d&&DEST[d.d])D=d.d;$("from").value=F;$("dest").value=D;render()};
+const start=d=>{if(!fromHash()&&d&&d.n>=0&&d.n<=15)N=d.n;if(d&&FROM[d.f])F=d.f;if(d&&DEST[d.d])D=d.d;$("from").value=F;$("dest").value=D;fillBudget();render()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>

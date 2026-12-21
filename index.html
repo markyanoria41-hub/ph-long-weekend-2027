@@ -111,6 +111,40 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
 .book a.alt{background:var(--sun);color:#111}
 .book a:hover{filter:brightness(1.1);text-decoration:underline}
 
+
+/* my days */
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,30,110,.12)}
+.card h3{font-size:22px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fld{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fld input,.fld select{font:inherit;font-size:16px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+.fld input:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.go{margin-top:12px;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:17px}
+.go:hover{filter:brightness(1.1)}
+.cost{margin:10px 0 0;font-size:15px;font-weight:600;min-height:1.5em}
+.cost b{color:var(--red)}
+.up,.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.up li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px}
+.up .n{background:var(--blue);color:#fff;border-radius:12px;text-align:center;padding:6px 0;font:900 24px/1 Archivo,sans-serif}
+.up .n small{display:block;font:600 11px Inter,sans-serif;opacity:.9;margin-top:2px}
+.up li.bd .n,.up li.an .n,.up li.oc .n{background:#d6336c}
+.up li.soon .n{background:var(--red)}
+.up .t{font-weight:700}
+.up .s{color:var(--mut);font-size:14px}
+.empty{color:var(--mut);font-size:15px}
+.bal{display:grid;gap:10px;margin-top:12px}
+.meter{display:grid;gap:4px;font-size:14px;font-weight:600}
+.bar{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.bar.over i{background:var(--red)}
+.big{font:900 32px/1 Archivo,sans-serif;color:var(--red)}
+.list{margin-top:16px}
+.list li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:8px 8px 8px 14px;box-shadow:0 2px 8px rgba(0,30,110,.08)}
+.list li span{flex:1}
+.list button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--bg);color:var(--red);font-weight:800}
+.g .occ{box-shadow:inset 0 0 0 3px #d6336c}
+.g .tk{background:#7a3fd1;color:#fff;font-weight:700}
 /* calendar */
 .cal{background:linear-gradient(var(--bg),var(--bg))}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:16px}
@@ -213,6 +247,41 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
   </div>
 </section>
 
+
+<section class="sec" id="mine">
+  <div class="wrap">
+    <h2>My days</h2>
+    <p class="lead">Add sick days, leave, and family occasions like birthdays. It shows what a leave day will cost you and counts down to the next occasion. Saved only on this phone.</p>
+    <div class="mine">
+      <form class="card" id="addf">
+        <h3>Add a day</h3>
+        <div class="row">
+          <label class="fld">What<select id="ftype"><option value="sl">Sick leave</option><option value="vl">Vacation leave</option><option value="bd">Birthday</option><option value="an">Anniversary</option><option value="oc">Other occasion</option></select></label>
+          <label class="fld">Date<input type="date" id="fdate" required></label>
+          <label class="fld" id="fdaysw">Workdays off<input type="number" id="fdays" min="1" max="30" value="1" inputmode="numeric"></label>
+          <label class="fld">Name or note<input id="fname" maxlength="40" placeholder="e.g. Mum…" autocomplete="off"></label>
+        </div>
+        <button class="go" type="submit">Add</button>
+        <p class="cost" id="fcost" aria-live="polite"></p>
+      </form>
+      <div class="card">
+        <h3>Coming up</h3>
+        <ul class="up" id="up"></ul>
+      </div>
+      <div class="card">
+        <h3>Leave in 2027</h3>
+        <div class="row">
+          <label class="fld">Monthly pay (₱)<input type="number" id="pay" min="0" step="500" inputmode="numeric" placeholder="e.g. 25000"></label>
+          <label class="fld">Sick leave days a year<input type="number" id="slc" min="0" max="60" inputmode="numeric"></label>
+          <label class="fld">Vacation leave days a year<input type="number" id="vlc" min="0" max="60" inputmode="numeric"></label>
+        </div>
+        <div class="bal" id="bal"></div>
+      </div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
 <section class="sec cal">
   <div class="wrap">
     <h2>2027 calendar</h2>
@@ -223,6 +292,8 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
       <span><i style="background:var(--sun)"></i>File leave</span>
       <span><i style="background:var(--soft)"></i>Part of a break</span>
       <span><i style="outline:2px dashed var(--mut);outline-offset:-2px"></i>Special working day</span>
+      <span><i style="background:#7a3fd1"></i>My leave</span>
+      <span><i style="box-shadow:inset 0 0 0 3px #d6336c"></i>My occasion</span>
     </div>
     <div class="months" id="months"></div>
     <div class="info" id="info" aria-live="polite">Tap a date in the calendar.</div>
@@ -302,6 +373,56 @@ let N=5;try{const s=parseInt(localStorage.getItem("lwp-n"));if(s>=0&&s<=15)N=s}c
 const fromHash=()=>{const m=/^#leave-(\d{1,2})$/.exec(location.hash);if(m&&+m[1]<=15){N=+m[1];return true}return false};fromHash();
 addEventListener("hashchange",()=>{if(fromHash())render()});
 const hot=window.claude?.hot;
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let ME=[];try{const v=JSON.parse(localStorage.getItem("lwp-mine")||"[]");if(Array.isArray(v))ME=v}catch(e){}
+let ST={pay:0,slc:5,vlc:5};try{Object.assign(ST,JSON.parse(localStorage.getItem("lwp-set")||"{}"))}catch(e){}
+const saveMe=()=>{try{localStorage.setItem("lwp-mine",JSON.stringify(ME));localStorage.setItem("lwp-set",JSON.stringify(ST))}catch(e){}};
+const KIND={sl:"Sick leave",vl:"Vacation leave",bd:"Birthday",an:"Anniversary",oc:"Occasion"};
+const isLeave=k=>k==="sl"||k==="vl";
+const dmap=new Map(days.map(d=>[d.k,d]));
+const offDay=k=>{const d=dmap.get(k);if(d)return d.off;const w=new Date(k+"T00:00:00Z").getUTCDay();return w===0||w===6};
+function spread(start,n){const out=[];let t=Date.parse(start+"T00:00:00Z"),g=0;while(out.length<n&&g<400){const k=key(t);if(!offDay(k))out.push(k);t+=DAY;g++}return out}
+const rate=()=>ST.pay>0?ST.pay*12/261:0;
+const peso=n=>"₱"+Math.round(n).toLocaleString("en-PH");
+const todayK=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const longD=k=>nice(Date.parse(k+"T00:00:00Z"));
+function used(kind,exclude){let n=0;for(const e of ME)if(e.k===kind&&e!==exclude)n+=spread(e.d,e.n).filter(k=>k.startsWith("2027")).length;return n}
+function costLine(kind,date,n){
+ const ds=spread(date,n),in27=ds.filter(k=>k.startsWith("2027")).length,cr=kind==="sl"?ST.slc:ST.vlc,left=Math.max(0,cr-used(kind));
+ const paid=Math.min(left,in27),unpaid=n-paid,nm=kind==="sl"?"sick leave":"vacation leave";
+ let t=`Off ${ds.length?longD(ds[0]):""}${ds.length>1?" to "+longD(ds[ds.length-1]):""}. `;
+ if(unpaid<=0)return t+`Uses ${paid} of your ${left} ${nm} day${left===1?"":"s"} left. No pay lost.`;
+ const r=rate();
+ return t+(paid?`Uses your last ${paid} ${nm} day${paid>1?"s":""}, then `:"")+`<b>${unpaid} unpaid day${unpaid>1?"s":""}</b>`+(r?`: about <b>${peso(unpaid*r)}</b> less pay.`:`. Add your monthly pay to see the cost.`);
+}
+function nextOf(e,tk){
+ if(e.k==="bd"||e.k==="an"){const md=e.d.slice(5);let y=+tk.slice(0,4),k=y+"-"+md;if(k<tk)k=(y+1)+"-"+md;return k}
+ return e.d>=tk?e.d:null;
+}
+function label(e){const nm=(e.name||"").trim();if(e.k==="bd")return nm?nm+"’s birthday":"Birthday";if(e.k==="an")return nm?nm+" anniversary":"Anniversary";if(e.k==="oc")return nm||"Occasion";return KIND[e.k]+(nm?": "+nm:"")}
+function marks(){const occ=new Map(),tk=new Map();
+ for(const e of ME){
+  if(isLeave(e.k))spread(e.d,e.n).forEach(k=>tk.set(k,label(e)));
+  else{const k=(e.k==="oc")?e.d:"2027-"+e.d.slice(5);if(k.startsWith("2027"))occ.set(k,[...(occ.get(k)||[]),label(e)])}
+ }return {occ,tk}}
+function renderMine(){
+ const tk=todayK(),tday=Date.parse(tk+"T00:00:00Z");
+ const ups=ME.map(e=>({e,k:nextOf(e,tk)})).filter(x=>x.k).sort((a,b)=>a.k<b.k?-1:1).slice(0,6);
+ $("up").innerHTML=ups.length?ups.map(({e,k})=>{const n=Math.round((Date.parse(k+"T00:00:00Z")-tday)/DAY);
+  const when=n===0?"Today!":n===1?"Tomorrow":"in "+n+" days";
+  let extra="";if(e.k==="bd"||e.k==="an"){const yrs=e.y?(+k.slice(0,4))-e.y:0;extra=(yrs>0?" · turns "+yrs:"")+(offDay(k)?" · a day off":" · a workday, file leave?")}
+  return `<li class="${e.k}${n<=7?" soon":""}"><div class="n">${n}<small>${n===0?"today":n===1?"day":"days"}</small></div><div><div class="t">${esc(label(e))}</div><div class="s">${when} · ${longD(k)}${extra}</div></div></li>`}).join(""):`<li class="empty" style="display:block;background:none;padding:0">Nothing yet. Add a birthday, like your mum’s, and it will count down here.</li>`;
+ const r=rate(),parts=[["sl","Sick leave",ST.slc],["vl","Vacation leave",ST.vlc]];let lost=0;
+ $("bal").innerHTML=parts.map(([k,nm,cr])=>{const u=used(k),over=Math.max(0,u-cr);lost+=over;const pct=cr?Math.min(100,u/cr*100):(u?100:0);
+  return `<div class="meter">${nm}: ${u} used of ${cr}${over?`, <span style="color:var(--red)">${over} unpaid</span>`:""}<div class="bar${over?" over":""}"><i style="width:${pct}%"></i></div></div>`}).join("")+
+  (r?`<div class="meter">About ${peso(r)} pay per workday${lost?`<span class="big">${peso(lost*r)}</span>lost to unpaid leave so far`:""}</div>`:`<div class="meter" style="color:var(--mut)">Add your monthly pay to see what unpaid days cost.</div>`);
+ $("list").innerHTML=ME.slice().sort((a,b)=>a.d<b.d?-1:1).map(e=>`<li><span><b>${esc(label(e))}</b> · ${longD(e.d)}${isLeave(e.k)?" · "+e.n+" workday"+(e.n>1?"s":""):(e.k==="oc"?"":" · every year")}</span><button type="button" data-del="${ME.indexOf(e)}" aria-label="Remove ${esc(label(e))}">✕</button></li>`).join("");
+}
+function preview(){const k=$("ftype").value,d=$("fdate").value,n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
+ $("fdaysw").style.display=isLeave(k)?"":"none";
+ $("fcost").innerHTML=isLeave(k)&&d?costLine(k,d,n):(d&&!isLeave(k)?(k==="oc"?"One-time occasion.":"Repeats every year. You’ll see a countdown."):"");}
+
 function render(){
  $("n").textContent=N;
  if(location.hash!=="#leave-"+N&&(location.hash===""||/^#leave-/.test(location.hash)))try{history.replaceState(null,"","#leave-"+N)}catch(e){}
@@ -320,18 +441,29 @@ function render(){
    ${links(days[x.a].k,days[x.b].k)}</div></div>`});
  $("breaks").innerHTML=cards.join("")||"<p>No breaks found.</p>";
  $("sum").innerHTML=`<b>${total} days off</b>in ${P.length} breaks, using ${used} of your ${N} leave day${N===1?"":"s"}`;
- let html="";
+ let html="";const MK=marks();
  for(let m=0;m<12;m++){
   const first=Date.UTC(2027,m,1),pad=new Date(first).getUTCDay(),dim=new Date(Date.UTC(2027,m+1,0)).getUTCDate();
   let g=WD.map(w=>`<div class="w">${w[0]}</div>`).join("")+"<div></div>".repeat(pad);
   for(let d=1;d<=dim;d++){const k=key(Date.UTC(2027,m,d)),x=days.find(z=>z.k===k);
-   const cls=[x.we?"we":"",brk.has(k)?"brk":"",x.h?x.h[0]:"",leave.has(k)?"lv":""].join(" ");
+   const cls=[x.we?"we":"",brk.has(k)?"brk":"",x.h?x.h[0]:"",leave.has(k)?"lv":"",MK.occ.has(k)?"occ":"",MK.tk.has(k)?"tk":""].join(" ");
    g+=`<button class="${cls}" data-k="${k}" aria-label="${nice(x.t)}${x.h?", "+x.h[1]:""}${leave.has(k)?", file leave":""}">${d}</button>`}
   const tag=perMonth[m]?`<small>${perMonth[m]} break${perMonth[m]>1?"s":""}</small>`:"";
   html+=`<div class="mo"><h3>${MN[m]}${tag}</h3><div class="g">${g}</div></div>`;
  }
  $("months").innerHTML=html;
+ renderMine();
 }
+
+$("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;
+for(const id of["pay","slc","vlc"])$(id).addEventListener("input",()=>{ST[id]=Math.max(0,parseFloat($(id).value)||0);saveMe();renderMine();preview()});
+for(const id of["ftype","fdate","fdays"])$(id).addEventListener("input",preview);
+$("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("fdate").focus();return}
+ const e={k,d,name:$("fname").value.trim().slice(0,40)};if(isLeave(k))e.n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
+ if(k==="bd"&&+d.slice(0,4)<+todayK().slice(0,4))e.y=+d.slice(0,4);
+ ME.push(e);saveMe();$("fname").value="";$("fcost").textContent="Added: "+label(e)+".";render()});
+$("list").addEventListener("click",ev=>{const b=ev.target.closest("button[data-del]");if(!b)return;const e=ME[+b.dataset.del];if(e&&confirm("Remove "+label(e)+"?")){ME.splice(+b.dataset.del,1);saveMe();render()}});
+preview();
 $("minus").addEventListener("click",()=>{if(N>0){N--;render()}});
 $("plus").addEventListener("click",()=>{if(N<15){N++;render()}});
 $("months").addEventListener("click",e=>{
@@ -341,6 +473,7 @@ $("months").addEventListener("click",e=>{
  if(x.h)s+=x.h[1]+" ("+TYPE[x.h[0]]+")";else if(lv)s+="file leave on this day";else if(x.we)s+="weekend";else s+="regular workday";
  if(x.h&&lv)s+=". File leave on this day";
  if(br&&!lv&&!x.h)s+=", part of a break";
+ const MK=marks();if(MK.occ.has(x.k))s+=". "+MK.occ.get(x.k).join(", ");if(MK.tk.has(x.k))s+=". Your leave: "+MK.tk.get(x.k);
  $("info").textContent=s+".";
 });
 hot?.snapshot?.(()=>({n:N,f:F,d:D}));

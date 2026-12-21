@@ -112,6 +112,31 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
 .book a:hover{filter:brightness(1.1);text-decoration:underline}
 
 
+/* upgrades */
+html{-webkit-tap-highlight-color:rgba(252,209,22,.35)}
+h2,h3{scroll-margin-top:16px}
+.tiers{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.tiers button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.tiers button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.save{margin-top:8px;font-size:14px;font-weight:600;background:light-dark(#fff6cc,#2a2a10);border-radius:10px;padding:8px 10px}
+.save b{color:var(--blue)}
+:root[data-theme=dark] .save b{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .save b{color:var(--sun)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.acts a:hover,.acts button:hover{border-color:var(--blue)}
+.acts .pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts small{font-weight:600;color:var(--mut);font-size:12px;flex-basis:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tools button,.tools label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.tools button:hover,.tools label.btn:hover{border-color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:none;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 10px 24px rgba(0,20,80,.35);max-width:calc(100% - 32px)}
+.toast.on{display:flex}
+.toast button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--sun);color:#111;font-weight:800}
+.err{color:var(--red);font-size:13px;font-weight:700;min-height:1em}
+.glance{columns:2 260px;gap:24px;margin:0;padding:0;list-style:none}
+.glance li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.glance b{display:block}
 /* budget */
 .budget{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,30,110,.12)}
 .budget h3{font-size:20px;margin-bottom:4px}
@@ -189,6 +214,7 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
 </head>
 <body>
 <a class="skip" href="#plan">Skip to your best breaks</a>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB">Undo</button></div>
 
 <header class="top">
   <button class="inst" id="inst" type="button">Install app</button>
@@ -257,7 +283,8 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
     </div>
     <div class="budget" id="budget">
       <h3>Trip budget</h3>
-      <p class="note">Rough starting guesses for the place you picked. Change any number to your own and every break below updates.</p>
+      <p class="note">Rough starting guesses for the place you picked, from 2026 travel guides. Pick a style, or change any number to your own, and every break below updates.</p>
+      <div class="tiers" role="group" aria-label="Travel style"><button type="button" data-t="0">Tipid</button><button type="button" data-t="1">Sakto</button><button type="button" data-t="2">Bongga</button></div>
       <div class="bgrid">
         <label class="fld">People<input type="number" id="b_ppl" min="1" max="20" inputmode="numeric"></label>
         <label class="fld">Fare per person, return (₱)<input type="number" id="b_fare" min="0" step="100" inputmode="numeric"></label>
@@ -277,15 +304,16 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
     <h2>My days</h2>
     <p class="lead">Add sick days, leave, and family occasions like birthdays. It shows what a leave day will cost you and counts down to the next occasion. Saved only on this phone.</p>
     <div class="mine">
-      <form class="card" id="addf">
+      <form class="card" id="addf" novalidate>
         <h3>Add a day</h3>
         <div class="row">
-          <label class="fld">What<select id="ftype"><option value="sl">Sick leave</option><option value="vl">Vacation leave</option><option value="bd">Birthday</option><option value="an">Anniversary</option><option value="oc">Other occasion</option></select></label>
-          <label class="fld">Date<input type="date" id="fdate" required></label>
-          <label class="fld" id="fdaysw">Workdays off<input type="number" id="fdays" min="1" max="30" value="1" inputmode="numeric"></label>
-          <label class="fld">Name or note<input id="fname" maxlength="40" placeholder="e.g. Mum…" autocomplete="off"></label>
-          <label class="fld" style="grid-column:1/-1">Spending (₱), optional<input type="number" id="fspend" min="0" step="100" inputmode="numeric" placeholder="Gift, food, check-up, medicine…"></label>
+          <label class="fld">What<select id="ftype" name="kind"><option value="sl">Sick leave</option><option value="vl">Vacation leave</option><option value="bd">Birthday</option><option value="an">Anniversary</option><option value="oc">Other occasion</option></select></label>
+          <label class="fld">Date<input type="date" id="fdate" name="date" required></label>
+          <label class="fld" id="fdaysw">Workdays off<input type="number" id="fdays" name="days" min="1" max="30" value="1" inputmode="numeric"></label>
+          <label class="fld">Name or note<input id="fname" name="note" maxlength="40" placeholder="e.g. Mum…" autocomplete="off"></label>
+          <label class="fld" style="grid-column:1/-1">Spending (₱), optional<input type="number" id="fspend" name="spend" min="0" step="100" inputmode="numeric" placeholder="Gift, food, check-up, medicine…"></label>
         </div>
+        <p class="err" id="ferr" aria-live="polite"></p>
         <button class="go" type="submit">Add</button>
         <p class="cost" id="fcost" aria-live="polite"></p>
       </form>
@@ -297,14 +325,20 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
       <div class="card">
         <h3>Leave in 2027</h3>
         <div class="row">
-          <label class="fld">Monthly pay (₱)<input type="number" id="pay" min="0" step="500" inputmode="numeric" placeholder="e.g. 25000"></label>
-          <label class="fld">Sick leave days a year<input type="number" id="slc" min="0" max="60" inputmode="numeric"></label>
-          <label class="fld">Vacation leave days a year<input type="number" id="vlc" min="0" max="60" inputmode="numeric"></label>
+          <label class="fld">Monthly pay (₱)<input type="number" id="pay" name="pay" min="0" step="500" inputmode="numeric" placeholder="e.g. 25000"></label>
+          <label class="fld">Sick leave days a year<input type="number" id="slc" name="sick_days" min="0" max="60" inputmode="numeric"></label>
+          <label class="fld">Vacation leave days a year<input type="number" id="vlc" name="vacation_days" min="0" max="60" inputmode="numeric"></label>
         </div>
         <div class="bal" id="bal"></div>
       </div>
     </div>
     <ul class="list" id="list"></ul>
+    <div class="tools">
+      <button type="button" id="icsAll">Add all to my calendar</button>
+      <button type="button" id="backup">Save a backup</button>
+      <label class="btn" for="restore">Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="note" style="font-size:13px;color:var(--mut);margin:8px 0 0">Adding to your calendar gives you phone reminders: 3 days before birthdays, 2 weeks before breaks so you can file leave.</p>
   </div>
 </section>
 
@@ -323,6 +357,24 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
     </div>
     <div class="months" id="months"></div>
     <div class="info" id="info" aria-live="polite">Tap a date in the calendar.</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>2027 Philippine long weekends at a glance</h2>
+    <p class="lead">From Proclamation No. 1427, for a Monday to Friday work week.</p>
+    <ul class="glance">
+      <li><b>Jan 1 to 3: New Year</b>3 days off, no leave needed (Friday holiday).</li>
+      <li><b>Mar 25 to 28: Holy Week</b>4 days off, no leave needed (Maundy Thursday, Good Friday, Black Saturday).</li>
+      <li><b>Apr 9 to 11: Araw ng Kagitingan</b>3 days off, no leave needed (Friday holiday).</li>
+      <li><b>Aug 28 to 30: National Heroes Day</b>3 days off, no leave needed (Monday holiday).</li>
+      <li><b>Oct 30 to Nov 2: All Saints’ and All Souls’ Day</b>4 days off, no leave needed.</li>
+      <li><b>Nov 27 to 30: Bonifacio Day</b>4 days off with 1 leave day on Monday, Nov 29.</li>
+      <li><b>Dec 4 to 12: Immaculate Conception</b>9 days off with 4 leave days (Dec 6, 7, 9, 10).</li>
+      <li><b>Dec 24 to 26: Christmas</b>3 days off, no leave needed.</li>
+      <li><b>Dec 30 to Jan 2, 2028: Rizal Day and New Year’s Eve</b>4 days off, no leave needed.</li>
+    </ul>
   </div>
 </section>
 
@@ -386,17 +438,29 @@ let F=0,D=0;
 const BDEF=[[7000,3500,1200,400,800],[8000,3000,1200,500,1500],[6000,2500,1000,400,1200],[7000,2800,1100,400,1500],[9000,3000,1200,500,1000],[5000,2500,900,400,700],[5500,2500,1000,500,1000],[5500,2200,900,400,600],[1600,2500,900,300,500],[1400,2500,900,300,600]];
 const BK=["fare","hotel","food","tr","oth"];
 let BU={ppl:2,ov:{}};try{Object.assign(BU,JSON.parse(localStorage.getItem("lwp-budget")||"{}"))}catch(e){}
-function bvals(){const d=BDEF[D],o=BU.ov[D]||{},v={};BK.forEach((k,i)=>v[k]=o[k]!=null?o[k]:d[i]);if(o.fare==null&&DEST[D][1]===FROM[F])v.fare=0;return v}
+const TM=[[.75,.5,.55,.7,.4],[1,1,1,1,1],[1.3,2.4,1.9,1.8,2.2]];
+function bvals(){const d=BDEF[D],o=BU.ov[D]||{},t=TM[BU.t==null?1:BU.t],v={};BK.forEach((k,i)=>v[k]=o[k]!=null?o[k]:Math.round(d[i]*t[i]/50)*50);if(o.fare==null&&DEST[D][1]===FROM[F])v.fare=0;return v}
 const PC=["#0038a8","#fcd116","#ce1126","#2aa7d6","#7a3fd1"];
+function paydays(startK){const t=new Date(),out=[];let y=t.getFullYear(),m=t.getMonth();const td=t.getDate(),lim=Date.parse(startK+"T00:00:00Z");
+ for(let i=0;i<40;i++){const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();for(const d of[15,Math.min(30,last)]){const tt=Date.UTC(y,m,d);if((y>t.getFullYear()||m>t.getMonth()||d>=td)&&tt<lim)out.push(tt)}m++;if(m>11){m=0;y++}}return out.length}
+let LASTTOT=0;
 function estimate(len){const v=bvals(),p=Math.max(1,BU.ppl|0),nights=Math.max(1,len-1),rooms=Math.ceil(p/2);
  const parts=[["Fare",p*v.fare],["Hotel",v.hotel*nights*rooms],["Food",p*v.food*len],["Transport",v.tr*len],["Tours",p*v.oth*len]];
- const tot=parts.reduce((a,x)=>a+x[1],0);
+ const tot=parts.reduce((a,x)=>a+x[1],0);LASTTOT=tot;
  return `<div class="est"><div class="tot">about ₱${Math.round(tot).toLocaleString("en-PH")} <small>for ${p} ${p>1?"people":"person"}, ${len} days, ${nights} night${nights>1?"s":""}</small></div>
  <div class="parts" aria-hidden="true">${parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${PC[i]}"></i>`).join("")}</div>
  <div class="key">${parts.map((x,i)=>`<span><b style="background:${PC[i]}"></b>${x[0]} ₱${Math.round(x[1]).toLocaleString("en-PH")}</span>`).join("")}</div></div>`}
-function fillBudget(){const v=bvals();$("b_ppl").value=BU.ppl;BK.forEach(k=>$("b_"+k).value=v[k])}
+function fillBudget(){const v=bvals();$("b_ppl").value=BU.ppl;BK.forEach(k=>$("b_"+k).value=v[k]);document.querySelectorAll(".tiers button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===(BU.t==null?1:BU.t))))}
 const enc=encodeURIComponent;
-function links(a,b){
+const AFF={agoda:"",booking:""}; // put affiliate IDs here once approved
+function links(a,b,len,title){
+ const [,air,city]=DEST[D],from=FROM[F],place=DEST[D][0].split(" (")[0].split(",")[0];
+ const ag=`https://www.agoda.com/search?textToSearch=${enc(city+", Philippines")}&checkIn=${a}&checkOut=${b}&rooms=1&adults=${Math.max(1,BU.ppl|0)}${AFF.agoda?"&cid="+AFF.agoda:""}`;
+ const bk=`https://www.booking.com/searchresults.html?ss=${enc(city+", Philippines")}&checkin=${a}&checkout=${b}&group_adults=${Math.max(1,BU.ppl|0)}&no_rooms=1${AFF.booking?"&aid="+AFF.booking:""}`;
+ const fl=air&&air!==from?`<a href="https://www.google.com/travel/flights?q=${enc(`Flights from ${from} to ${air} on ${a} through ${b}`)}" target="_blank" rel="noopener">Flights</a>`:"";
+ return `<div class="acts"><button type="button" class="pri" data-ics="${a}|${b}|${esc(title)}">Add to calendar</button><button type="button" data-share="${esc(title)}">Share</button>${fl}<a href="${ag}" target="_blank" rel="noopener" translate="no">Agoda</a><a href="${bk}" target="_blank" rel="noopener" translate="no">Booking.com</a><small>Prices for ${esc(place)} open in a new tab. Your plan stays here.</small></div>`;
+}
+function linksOld(a,b){
  const [,air,city]=DEST[D],from=FROM[F];
  const hotel=`https://www.booking.com/searchresults.html?ss=${enc(city+", Philippines")}&checkin=${a}&checkout=${b}&group_adults=2&no_rooms=1`;
  const fl=air&&air!==from?`<a href="https://www.google.com/travel/flights?q=${enc(`Flights from ${from} to ${air} on ${a} through ${b}`)}" target="_blank" rel="noopener">Find flights</a>`:"";
@@ -482,7 +546,7 @@ function render(){
   return `<div class="bk${x.cost?"":" free"}"><div class="stub"><b>${x.len}</b><small>days off</small></div><div class="body">
    <div class="r">${nice(days[x.a].t)} to ${nice(days[x.b].t)}</div><div class="h">${hs}</div>
    ${x.cost?`<div class="lv">File ${x.cost} leave day${x.cost>1?"s":""}: ${lv.map(d=>`<mark>${nice(d.t)}</mark>`).join("")}</div>`:`<span class="tag">No leave needed</span>`}
-   ${estimate(x.len)}${links(days[x.a].k,days[x.b].k)}</div></div>`});
+   ${estimate(x.len)}${(()=>{const pd=paydays(days[x.a].k);return pd>0?`<div class="save">Save <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> every payday (15th and 30th) to afford this, ${pd} payday${pd>1?"s":""} to go.</div>`:""})()}${links(days[x.a].k,key(days[x.b].t+DAY),x.len,(hs?hs+": ":"")+x.len+" days off, "+nice(days[x.a].t)+" to "+nice(days[x.b].t))}</div></div>`});
  $("breaks").innerHTML=cards.join("")||"<p>No breaks found.</p>";
  $("sum").innerHTML=`<b>${total} days off</b>in ${P.length} breaks, using ${used} of your ${N} leave day${N===1?"":"s"}`;
  let html="";const MK=marks();
@@ -502,13 +566,34 @@ function render(){
 $("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;
 for(const id of["pay","slc","vlc"])$(id).addEventListener("input",()=>{ST[id]=Math.max(0,parseFloat($(id).value)||0);saveMe();renderMine();preview()});
 for(const id of["ftype","fdate","fdays"])$(id).addEventListener("input",preview);
-$("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("fdate").focus();return}
+$("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("ferr").textContent="Pick a date first.";$("fdate").focus();return}$("ferr").textContent="";
  const e={k,d,name:$("fname").value.trim().slice(0,40)};if(isLeave(k))e.n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
  if(k==="bd"&&+d.slice(0,4)<+todayK().slice(0,4))e.y=+d.slice(0,4);
  const sp=parseFloat($("fspend").value);if(sp>0)e.c=Math.round(sp);$("fspend").value="";
  ME.push(e);saveMe();$("fname").value="";$("fcost").textContent="Added: "+label(e)+".";render()});
-$("list").addEventListener("click",ev=>{const b=ev.target.closest("button[data-del]");if(!b)return;const e=ME[+b.dataset.del];if(e&&confirm("Remove "+label(e)+"?")){ME.splice(+b.dataset.del,1);saveMe();render()}});
+$("list").addEventListener("click",ev=>{const b=ev.target.closest("button[data-del]");if(!b)return;const i=+b.dataset.del,e=ME[i];if(!e)return;ME.splice(i,1);saveMe();render();toast("Removed "+label(e)+".",()=>{ME.splice(i,0,e);saveMe();render()})});
 preview();
+const icsD=k=>k.replace(/-/g,"");
+const icsEsc=t=>String(t).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+function icsFile(evs,name){const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+ const body=evs.map((e,i)=>["BEGIN:VEVENT","UID:lwp-"+icsD(e.s)+"-"+i+"-"+Math.abs([...e.t].reduce((h,c)=>h*31+c.charCodeAt(0)|0,7))+"@ph-long-weekend","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+icsD(e.s),"DTEND;VALUE=DATE:"+icsD(e.e),"SUMMARY:"+icsEsc(e.t)].concat(e.r?["RRULE:FREQ=YEARLY"]:[]).concat(e.a?["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(e.am||e.t),"TRIGGER:-P"+e.a+"D","END:VALARM"]:[]).concat(["END:VEVENT"]).join("\r\n")).join("\r\n");
+ const txt="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//PH Long Weekend Planner//EN\r\nCALSCALE:GREGORIAN\r\n"+body+"\r\nEND:VCALENDAR\r\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const nextDay=k=>key(Date.parse(k+"T00:00:00Z")+DAY);
+function toast(msg,undo){$("toastT").textContent=msg;$("toastB").style.display=undo?"":"none";$("toast").classList.add("on");clearTimeout(toast.t);toast.u=undo;toast.t=setTimeout(()=>$("toast").classList.remove("on"),6000)}
+$("toastB").addEventListener("click",()=>{if(toast.u)toast.u();$("toast").classList.remove("on")});
+$("breaks").addEventListener("click",async ev=>{const c=ev.target.closest("button[data-ics]");if(c){const [a,b,t]=c.dataset.ics.split("|");const lv=[...c.closest(".bk").querySelectorAll(".lv mark")].map(m=>m.textContent);icsFile([{s:a,e:b,t:"Long weekend: "+t,a:14,am:lv.length?"File your leave for: "+lv.join(", "):"Long weekend coming up"}],"long-weekend-"+a+".ics");toast("Calendar file made. Open it to add the break.");return}
+ const sh=ev.target.closest("button[data-share]");if(sh){const url=location.href.split("#")[0]+"#leave-"+N,text="My 2027 long weekend plan: "+sh.dataset.share;
+  try{if(navigator.share){await navigator.share({title:"2027 Long Weekend Planner Philippines",text,url})}else{await navigator.clipboard.writeText(text+" "+url);toast("Link copied. Paste it in Messenger or Facebook.")}}catch(e){}}});
+$("icsAll").addEventListener("click",()=>{if(!ME.length){toast("Add a birthday or leave day first.");return}
+ const evs=ME.map(e=>{if(isLeave(e.k)){const ds=spread(e.d,e.n);return {s:ds[0]||e.d,e:nextDay(ds[ds.length-1]||e.d),t:label(e)+(e.n>1?" ("+e.n+" days)":""),a:1}}
+  const k=(e.k==="oc")?e.d:nextOf(e,todayK())||e.d;return {s:k,e:nextDay(k),t:label(e)+(e.c?" · budget "+peso(e.c):""),r:e.k!=="oc",a:3}});
+ icsFile(evs,"my-days.ics");toast("Calendar file made with "+evs.length+" event"+(evs.length>1?"s":"")+".")});
+$("backup").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,mine:ME,set:ST,budget:BU,n:N},null,1)],{type:"application/json"}));a.download="long-weekend-backup-"+todayK()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Backup saved to your downloads.")});
+$("restore").addEventListener("change",async()=>{const fl=$("restore").files[0];if(!fl)return;try{const d=JSON.parse(await fl.text());if(!Array.isArray(d.mine))throw 0;
+  const ok=d.mine.filter(e=>e&&KIND[e.k]&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>({k:e.k,d:e.d,name:String(e.name||"").slice(0,40),n:isLeave(e.k)?Math.max(1,Math.min(30,e.n|0||1)):undefined,c:e.c>0?Math.round(e.c):undefined,y:e.y|0||undefined}));
+  const prev=ME;ME=ok;if(d.set)Object.assign(ST,{pay:+d.set.pay||0,slc:+d.set.slc||0,vlc:+d.set.vlc||0});saveMe();$("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;render();toast("Restored "+ok.length+" item"+(ok.length===1?"":"s")+".",()=>{ME=prev;saveMe();render()})}catch(e){toast("That file isn’t a planner backup.")}$("restore").value=""});
+document.querySelectorAll(".tiers button").forEach(b=>b.addEventListener("click",()=>{BU.t=+b.dataset.t;BU.ov[D]={};saveBU();fillBudget();render()}));
 $("minus").addEventListener("click",()=>{if(N>0){N--;render()}});
 $("plus").addEventListener("click",()=>{if(N<15){N++;render()}});
 $("months").addEventListener("click",e=>{

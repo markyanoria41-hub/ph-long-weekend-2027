@@ -188,6 +188,7 @@ h2,h3{scroll-margin-top:16px}
 .thumb{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;margin-bottom:10px}
 .credits{font-size:12px;opacity:.85}
 .credits a{color:inherit}
+.acts a.cmp{background:#137a3a;color:#fff;border-color:#137a3a;font-weight:800}
 /* budget */
 .budget{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,30,110,.12)}
 .budget h3{font-size:20px;margin-bottom:4px}
@@ -586,8 +587,11 @@ function links(a,b,len,title){
  const [,air,city,ctry="Philippines"]=DEST[D],from=FROM[F],place=DEST[D][0].split(" (")[0].split(",")[0];
  const ag=`https://www.agoda.com/search?textToSearch=${enc(city===ctry?city:city+", "+ctry)}&checkIn=${a}&checkOut=${b}&rooms=1&adults=${Math.max(1,BU.ppl|0)}${BU.kid?"&children="+BU.kid+"&childAges="+Array(BU.kid|0).fill(8).join(","):""}${AFF.agoda?"&cid="+AFF.agoda:""}`;
  const bk=`https://www.booking.com/searchresults.html?ss=${enc(city===ctry?city:city+", "+ctry)}&checkin=${a}&checkout=${b}&group_adults=${Math.max(1,BU.ppl|0)}${BU.kid?"&group_children="+BU.kid+Array(BU.kid|0).fill("&age=8").join(""):""}&no_rooms=1${AFF.booking?"&aid="+AFF.booking:""}`;
+ const mq=k=>{const [y,m,d]=k.split("-").map(Number);return ["January","February","March","April","May","June","July","August","September","October","November","December"][m-1]+" "+d+" "+y};
+ const ad=Math.max(1,BU.ppl|0),kd=BU.kid|0;
+ const cmp=`https://www.google.com/travel/hotels?q=${enc(`hotels in ${city===ctry?city:city+", "+ctry} ${mq(a)} to ${mq(b)} for ${ad} adult${ad>1?"s":""}${kd?` and ${kd} child${kd>1?"ren":""}`:""}`)}&hl=en&gl=ph&curr=PHP`;
  const fl=air&&air!==from?`<a href="https://www.google.com/travel/flights?q=${enc(`Flights from ${from} to ${air} on ${a} through ${b}`)}" target="_blank" rel="noopener">Flights</a>`:"";
- return `<div class="acts"><button type="button" class="pri" data-ics="${a}|${b}|${esc(title)}">Add to calendar</button><button type="button" data-share="${esc(title)}">Share</button>${fl}<a href="${ag}" target="_blank" rel="noopener" translate="no">Agoda</a><a href="${bk}" target="_blank" rel="noopener" translate="no">Booking.com</a><small>Prices for ${esc(place)} open in a new tab. Your plan stays here.</small></div>`;
+ return `<div class="acts"><button type="button" class="pri" data-ics="${a}|${b}|${esc(title)}">Add to calendar</button><button type="button" data-share="${esc(title)}">Share</button><a class="cmp" href="${cmp}" target="_blank" rel="noopener">Compare hotel prices</a>${fl}<a href="${ag}" target="_blank" rel="noopener" translate="no">Agoda</a><a href="${bk}" target="_blank" rel="noopener" translate="no">Booking.com</a><small>“Compare hotel prices” shows Agoda, Booking.com, Trip.com and more side by side for your dates, so you can pick the cheapest${kd?" (tap the guest box there to add the kids)":""}. Prices open in a new tab; your plan stays here.</small></div>`;
 }
 function linksOld(a,b){
  const [,air,city]=DEST[D],from=FROM[F];

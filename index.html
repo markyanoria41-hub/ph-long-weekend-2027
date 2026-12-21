@@ -164,6 +164,10 @@ h2,h3{scroll-margin-top:16px}
 .badge{position:absolute;top:10px;right:10px;background:var(--sun);color:#111;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
 .goalbtn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--blue);background:none;color:var(--blue);font-weight:800;font-size:14px}
 :root[data-theme=dark] .goalbtn{color:var(--sun);border-color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .goalbtn{color:var(--sun);border-color:var(--sun)}}
+.goal .big2{font:900 34px/1 Archivo,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .goal .big2{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .goal .big2{color:var(--sun)}}
 .goal{display:grid;gap:10px}
 .goal .bar{height:16px}
 .goal .bar i{background:linear-gradient(90deg,var(--blue),#2aa7d6)}
@@ -569,7 +573,7 @@ function renderGoal(){const el=$("goal");
  const got=(GO.log||[]).reduce((a,x)=>a+x.v,0),pct=Math.min(100,got/GO.amt*100),left=Math.max(0,GO.amt-got),pd=paydays(GO.start);
  el.innerHTML=`<div><b>${esc(GO.title)}</b></div><div class="big2">${peso(got)} <small style="font:600 14px Inter;color:var(--mut)">of ${peso(GO.amt)}</small></div>
  <div class="bar"><i style="width:${pct}%"></i></div>
- <p style="margin:0;font-size:14px">${left?`${peso(left)} to go. ${pd?`Save about <b>${peso(Math.ceil(left/pd/50)*50)}</b> each payday (${pd} left).`:""}`:"Goal reached. Enjoy the trip!"}</p>
+ <p style="margin:0;font-size:14px">${left?`${peso(left)} to go. ${pd?`Save about <b>${peso(Math.ceil(left/pd/50)*50)}</b> each payday (${pd} left).`:"Your trip comes before your next payday, so set this aside now."}`:"Goal reached. Enjoy the trip!"}</p>
  <div class="addrow"><label class="fld">I saved (₱)<input type="number" id="g_add" name="saved" min="0" step="100" inputmode="numeric" placeholder="e.g. 1000"></label><button type="button" class="go" id="g_btn" style="margin:0">Add</button><button type="button" class="goalbtn" id="g_clear" style="margin:0">Remove goal</button></div>`}
 function renderPlace(){
  const ab=isAbroad(D);document.querySelectorAll("[data-pg]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.pg===+ab)));

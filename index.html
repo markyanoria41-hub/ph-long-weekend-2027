@@ -54,12 +54,18 @@ output,.sum,.stub,.g{font-variant-numeric:tabular-nums}
 .top svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:56%;display:block}
 .top svg.sunb{position:absolute;right:6%;bottom:22%;width:clamp(150px,30vw,380px);height:auto}
 .top .wrap{position:relative;z-index:2;padding-top:clamp(28px,6vw,64px);width:100%}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.toprow .kick{margin-bottom:0}
+@media (max-width:640px){.top .toprow{margin-top:58px}}
+.lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:rgba(0,20,80,.25);color:#fff;font-weight:800;font-size:14px}
+.lang:hover{background:rgba(255,255,255,.3)}
 .kick{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
 .top h1{font-size:clamp(38px,8vw,72px);max-width:15ch;text-shadow:0 3px 0 rgba(0,20,80,.35)}
 .top h1 span{color:var(--sun)}
 .top p{margin:12px 0 0;max-width:44ch;color:#e6ecff;font-size:17px}
 
-.inst{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:clamp(20px,4vw,40px);z-index:4;display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;box-shadow:0 6px 16px rgba(0,20,80,.3)}
+.tbar{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:clamp(20px,4vw,40px);z-index:4;display:flex;gap:8px;align-items:center}
+.inst{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;box-shadow:0 6px 16px rgba(0,20,80,.3)}
 .inst.on{display:inline-flex}
 .inst:hover{background:#eef2ff}
 .tip{display:none;position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:calc(clamp(20px,4vw,40px) + 54px);z-index:4;max-width:260px;background:#fff;color:#0c1535;border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 10px 24px rgba(0,20,80,.3)}
@@ -265,12 +271,12 @@ h2,h3{scroll-margin-top:16px}
 </style>
 </head>
 <body>
-<a class="skip" href="#plan">Skip to your best breaks</a>
-<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB">Undo</button></div>
+<a class="skip" href="#plan" data-tl="Diretso sa best breaks mo">Skip to your best breaks</a>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB" data-tl="Ibalik">Undo</button></div>
 
 <header class="top">
-  <button class="inst" id="inst" type="button">Install app</button>
-  <div class="tip" id="tip" role="status">On iPhone: tap the Share button, then <b>Add to Home Screen</b>.</div>
+  <div class="tbar"><button class="lang" id="lang" type="button" aria-label="Switch language / Palitan ang wika">Taglish</button><button class="inst" id="inst" type="button" data-tl="I-install ang app">Install app</button></div>
+  <div class="tip" id="tip" role="status" data-tl="Sa iPhone: i-tap ang Share button, tapos &lt;b&gt;Add to Home Screen&lt;/b&gt;.">On iPhone: tap the Share button, then <b>Add to Home Screen</b>.</div>
   <svg class="sunb" viewBox="-110 -110 220 220" aria-hidden="true">
     <g fill="#fcd116">
       <g id="ray"><path d="M-7 -44 L0 -104 L7 -44Z"/><path d="M-15 -42 L-24 -86 L-5 -45Z" opacity=".85"/><path d="M15 -42 L24 -86 L5 -45Z" opacity=".85"/></g>
@@ -304,9 +310,9 @@ h2,h3{scroll-margin-top:16px}
     </g>
   </svg>
   <div class="wrap">
-    <span class="kick">Based on Proclamation No. 1427</span>
-    <h1>Long weekends <span>2027</span>, Philippines</h1>
-    <p>Tell it how many leave days you have. It finds the dates to file leave on for the longest breaks around Philippine holidays in 2027.</p>
+    <div class="toprow"><span class="kick" data-tl="Base sa Proclamation No. 1427">Based on Proclamation No. 1427</span></div>
+    <h1 data-tl="Long weekends &lt;span&gt;2027&lt;/span&gt;, Pilipinas">Long weekends <span>2027</span>, Philippines</h1>
+    <p data-tl="Ilagay kung ilang leave ang meron ka. Hahanapin nito kung kailan ka dapat mag-file ng leave para sa pinakamahabang break sa mga holiday ng 2027.">Tell it how many leave days you have. It finds the dates to file leave on for the longest breaks around Philippine holidays in 2027.</p>
     <div class="next" id="next" aria-live="polite"></div>
   </div>
 </header>
@@ -314,7 +320,7 @@ h2,h3{scroll-margin-top:16px}
 <div class="ticket">
   <div class="tk">
     <div class="l">
-      <label id="nl">Leave days I can use</label>
+      <label id="nl" data-tl="Leave na puwede kong gamitin">Leave days I can use</label>
       <div class="step" role="group" aria-labelledby="nl">
         <button id="minus" aria-label="Fewer leave days">−</button>
         <output id="n" aria-live="polite">5</output>
@@ -328,29 +334,29 @@ h2,h3{scroll-margin-top:16px}
 
 <section class="sec" id="plan">
   <div class="wrap">
-    <h2>Your best breaks</h2>
-    <p class="lead">For a Monday to Friday worker. File leave on the yellow dates.</p>
+    <h2 data-tl="Best breaks mo">Your best breaks</h2>
+    <p class="lead" data-tl="Para sa may pasok Lunes hanggang Biyernes. Mag-file ng leave sa mga dilaw na petsa.">For a Monday to Friday worker. File leave on the yellow dates.</p>
     <div class="trip">
-      <label>Flying from<select id="from"></select></label>
-      <label>Where to?<select id="dest"></select></label>
-      <p>The buttons open Google Flights, Agoda and Booking.com with your break dates already filled in. You choose and pay on their site.</p>
+      <label><span data-tl="Aalis mula sa">Flying from</span><select id="from"></select></label>
+      <label><span data-tl="Saan pupunta?">Where to?</span><select id="dest"></select></label>
+      <p data-tl="Bubuksan ng mga button ang Google Flights, Agoda at Booking.com na naka-fill in na ang petsa ng break mo. Ikaw ang pipili at magbabayad sa site nila.">The buttons open Google Flights, Agoda and Booking.com with your break dates already filled in. You choose and pay on their site.</p>
     </div>
-    <div class="tiers" role="group" aria-label="Where"><button type="button" data-pg="0">Philippines</button><button type="button" data-pg="1">Abroad ✈️</button></div>
+    <div class="tiers" role="group" aria-label="Where"><button type="button" data-pg="0" data-tl="Pilipinas">Philippines</button><button type="button" data-pg="1">Abroad ✈️</button></div>
     <div class="picks" id="picks" role="group" aria-label="Pick a place"></div>
     <figure class="dhero" id="dhero" style="margin:0 0 14px"></figure>
     <div class="budget" id="budget">
-      <h3>Trip budget</h3>
-      <p class="note">Rough starting guesses for the place you picked, from 2026 travel guides. Kids are counted at about 90% fare, 60% food and half tours, sharing their parents’ room (2 kids per room). Pick a style, or change any number to your own, and every break below updates.</p>
-      <div class="tiers" role="group" aria-label="Who is going"><button type="button" data-g="1,0">Solo</button><button type="button" data-g="2,0">Couple</button><button type="button" data-g="2,2">Family of 4</button><button type="button" data-g="2,3">Family of 5</button><button type="button" data-g="6,0">Barkada of 6</button></div>
+      <h3 data-tl="Budget sa biyahe">Trip budget</h3>
+      <p class="note" data-tl="Tantiya lang ito para sa lugar na pinili mo, galing sa mga 2026 travel guide. Ang bata ay mga 90% ng pamasahe, 60% ng pagkain at kalahati ng tours, at kasama sa kwarto ng magulang (2 bata kada kwarto). Pumili ng style o palitan ang kahit anong numero, at mag-a-update lahat ng break sa baba.">Rough starting guesses for the place you picked, from 2026 travel guides. Kids are counted at about 90% fare, 60% food and half tours, sharing their parents’ room (2 kids per room). Pick a style, or change any number to your own, and every break below updates.</p>
+      <div class="tiers" role="group" aria-label="Who is going"><button type="button" data-g="1,0">Solo</button><button type="button" data-g="2,0" data-tl="Mag-jowa">Couple</button><button type="button" data-g="2,2" data-tl="Pamilya, 4">Family of 4</button><button type="button" data-g="2,3" data-tl="Pamilya, 5">Family of 5</button><button type="button" data-g="6,0" data-tl="Barkada, 6">Barkada of 6</button></div>
       <div class="tiers" role="group" aria-label="Travel style"><button type="button" data-t="0">Tipid</button><button type="button" data-t="1">Sakto</button><button type="button" data-t="2">Bongga</button></div>
       <div class="bgrid">
-        <label class="fld">Adults<input type="number" id="b_ppl" name="adults" min="1" max="20" inputmode="numeric"></label>
-        <label class="fld">Kids under 12<input type="number" id="b_kid" name="kids" min="0" max="10" inputmode="numeric"></label>
-        <label class="fld">Fare per person, return (₱)<input type="number" id="b_fare" min="0" step="100" inputmode="numeric"></label>
-        <label class="fld">Hotel per night (₱)<input type="number" id="b_hotel" min="0" step="100" inputmode="numeric"></label>
-        <label class="fld">Food per person a day (₱)<input type="number" id="b_food" min="0" step="50" inputmode="numeric"></label>
-        <label class="fld">Local transport a day (₱)<input type="number" id="b_tr" min="0" step="50" inputmode="numeric"></label>
-        <label class="fld">Tours and extras per person a day (₱)<input type="number" id="b_oth" min="0" step="50" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Matanda">Adults</span><input type="number" id="b_ppl" name="adults" min="1" max="20" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Bata (below 12)">Kids under 12</span><input type="number" id="b_kid" name="kids" min="0" max="10" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Pamasahe kada tao, balikan (₱)">Fare per person, return (₱)</span><input type="number" id="b_fare" min="0" step="100" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Hotel kada gabi (₱)">Hotel per night (₱)</span><input type="number" id="b_hotel" min="0" step="100" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Pagkain kada tao, isang araw (₱)">Food per person a day (₱)</span><input type="number" id="b_food" min="0" step="50" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Transpo sa lugar, isang araw (₱)">Local transport a day (₱)</span><input type="number" id="b_tr" min="0" step="50" inputmode="numeric"></label>
+        <label class="fld"><span data-tl="Tours at iba pa, kada tao isang araw (₱)">Tours and extras per person a day (₱)</span><input type="number" id="b_oth" min="0" step="50" inputmode="numeric"></label>
       </div>
     </div>
     <div class="breaks" id="breaks"></div>
@@ -361,76 +367,76 @@ h2,h3{scroll-margin-top:16px}
 <section class="sec" id="mine">
   <div class="wrap">
     <h2>My days</h2>
-    <p class="lead">Add sick days, leave, and family occasions like birthdays. It shows what a leave day will cost you and counts down to the next occasion. Saved only on this phone.</p>
+    <p class="lead" data-tl="I-add ang sick leave, vacation leave at mga okasyon ng pamilya tulad ng birthday. Makikita mo kung magkano ang mawawala sa isang leave, at may countdown sa susunod na okasyon. Naka-save lang sa phone na ito.">Add sick days, leave, and family occasions like birthdays. It shows what a leave day will cost you and counts down to the next occasion. Saved only on this phone.</p>
     <div class="mine">
       <form class="card" id="addf" novalidate>
-        <h3>Add a day</h3>
+        <h3 data-tl="Mag-add ng araw">Add a day</h3>
         <div class="row">
-          <label class="fld">What<select id="ftype" name="kind"><option value="sl">Sick leave</option><option value="vl">Vacation leave</option><option value="bd">Birthday</option><option value="an">Anniversary</option><option value="oc">Other occasion</option></select></label>
-          <label class="fld">Date<input type="date" id="fdate" name="date" required></label>
-          <label class="fld" id="fdaysw">Workdays off<input type="number" id="fdays" name="days" min="1" max="30" value="1" inputmode="numeric"></label>
-          <label class="fld">Name or note<input id="fname" name="note" maxlength="40" placeholder="e.g. Mum…" autocomplete="off"></label>
-          <label class="fld" style="grid-column:1/-1">Spending (₱), optional<input type="number" id="fspend" name="spend" min="0" step="100" inputmode="numeric" placeholder="Gift, food, check-up, medicine…"></label>
+          <label class="fld"><span data-tl="Ano">What</span><select id="ftype" name="kind"><option value="sl">Sick leave</option><option value="vl">Vacation leave</option><option value="bd" data-tl="Birthday">Birthday</option><option value="an">Anniversary</option><option value="oc" data-tl="Ibang okasyon">Other occasion</option></select></label>
+          <label class="fld"><span data-tl="Petsa">Date</span><input type="date" id="fdate" name="date" required></label>
+          <label class="fld" id="fdaysw"><span data-tl="Ilang araw na absent">Workdays off</span><input type="number" id="fdays" name="days" min="1" max="30" value="1" inputmode="numeric"></label>
+          <label class="fld"><span data-tl="Pangalan o note">Name or note</span><input id="fname" name="note" maxlength="40" placeholder="e.g. Mum…" data-tlp="hal. Nanay…" autocomplete="off"></label>
+          <label class="fld" style="grid-column:1/-1"><span data-tl="Gastos (₱), optional">Spending (₱), optional</span><input type="number" id="fspend" name="spend" min="0" step="100" inputmode="numeric" placeholder="Gift, food, check-up, medicine…" data-tlp="Regalo, handa, check-up, gamot…"></label>
         </div>
         <p class="err" id="ferr" aria-live="polite"></p>
-        <button class="go" type="submit">Add</button>
+        <button class="go" type="submit" data-tl="I-add">Add</button>
         <p class="cost" id="fcost" aria-live="polite"></p>
       </form>
       <div class="card">
-        <h3>Coming up</h3>
+        <h3 data-tl="Paparating">Coming up</h3>
         <p class="cost" id="spend30" style="margin:-4px 0 10px"></p>
         <ul class="up" id="up"></ul>
       </div>
       <div class="card">
-        <h3>Leave in 2027</h3>
+        <h3 data-tl="Leave sa 2027">Leave in 2027</h3>
         <div class="row">
-          <label class="fld">Monthly pay (₱)<input type="number" id="pay" name="pay" min="0" step="500" inputmode="numeric" placeholder="e.g. 25000"></label>
-          <label class="fld">Sick leave days a year<input type="number" id="slc" name="sick_days" min="0" max="60" inputmode="numeric"></label>
-          <label class="fld">Vacation leave days a year<input type="number" id="vlc" name="vacation_days" min="0" max="60" inputmode="numeric"></label>
+          <label class="fld"><span data-tl="Buwanang sahod (₱)">Monthly pay (₱)</span><input type="number" id="pay" name="pay" min="0" step="500" inputmode="numeric" placeholder="e.g. 25000" data-tlp="hal. 25000"></label>
+          <label class="fld"><span data-tl="Sick leave kada taon">Sick leave days a year</span><input type="number" id="slc" name="sick_days" min="0" max="60" inputmode="numeric"></label>
+          <label class="fld"><span data-tl="Vacation leave kada taon">Vacation leave days a year</span><input type="number" id="vlc" name="vacation_days" min="0" max="60" inputmode="numeric"></label>
         </div>
         <div class="bal" id="bal"></div>
       </div>
     </div>
     <ul class="list" id="list"></ul>
     <div class="tools">
-      <button type="button" id="icsAll">Add all to my calendar</button>
-      <button type="button" id="backup">Save a backup</button>
-      <label class="btn" for="restore">Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label>
+      <button type="button" id="icsAll" data-tl="Ilagay lahat sa calendar ko">Add all to my calendar</button>
+      <button type="button" id="backup" data-tl="Mag-save ng backup">Save a backup</button>
+      <label class="btn" for="restore"><span data-tl="Ibalik ang backup">Restore backup</span><input type="file" id="restore" accept=".json,application/json" hidden></label>
     </div>
-    <p class="note" style="font-size:13px;color:var(--mut);margin:8px 0 0">Adding to your calendar gives you phone reminders: 3 days before birthdays, 2 weeks before breaks so you can file leave.</p>
+    <p class="note" style="font-size:13px;color:var(--mut);margin:8px 0 0" data-tl="Pag nilagay mo sa calendar, may paalala sa phone mo: 3 araw bago ang birthday, at 2 linggo bago ang break para makapag-file ka ng leave.">Adding to your calendar gives you phone reminders: 3 days before birthdays, 2 weeks before breaks so you can file leave.</p>
   </div>
 </section>
 
 <section class="sec cal">
   <div class="wrap">
     <h2>2027 calendar</h2>
-    <p class="lead">Tap any coloured date to see what it is.</p>
+    <p class="lead" data-tl="I-tap ang may kulay na petsa para makita kung ano ito.">Tap any coloured date to see what it is.</p>
     <div class="legend">
       <span><i style="background:var(--red)"></i>Regular holiday</span>
       <span><i style="background:var(--blue)"></i>Special non-working day</span>
-      <span><i style="background:var(--sun)"></i>File leave</span>
-      <span><i style="background:var(--soft)"></i>Part of a break</span>
+      <span><i style="background:var(--sun)"></i><span data-tl="Mag-file ng leave">File leave</span></span>
+      <span><i style="background:var(--soft)"></i><span data-tl="Parte ng break">Part of a break</span></span>
       <span><i style="outline:2px dashed var(--mut);outline-offset:-2px"></i>Special working day</span>
-      <span><i style="background:#7a3fd1"></i>My leave</span>
-      <span><i style="box-shadow:inset 0 0 0 3px #d6336c"></i>My occasion</span>
-      <span><i style="background:none;text-decoration:underline 3px var(--sun);font-style:normal;width:auto;height:auto">15</i>Payday (15th and 30th)</span>
+      <span><i style="background:#7a3fd1"></i><span data-tl="Leave ko">My leave</span></span>
+      <span><i style="box-shadow:inset 0 0 0 3px #d6336c"></i><span data-tl="Okasyon ko">My occasion</span></span>
+      <span><i style="background:none;text-decoration:underline 3px var(--sun);font-style:normal;width:auto;height:auto">15</i><span data-tl="Sweldo (15 at 30)">Payday (15th and 30th)</span></span>
     </div>
     <div class="months" id="months"></div>
-    <div class="info" id="info" aria-live="polite">Tap a date in the calendar.</div>
+    <div class="info" id="info" aria-live="polite" data-tl="Mag-tap ng petsa sa calendar.">Tap a date in the calendar.</div>
   </div>
 </section>
 
 <section class="sec" id="money">
   <div class="wrap">
     <h2>Holiday money</h2>
-    <p class="lead">Uses your monthly pay from My days. Based on DOLE holiday pay rules; check the 2027 labor advisory and your contract before relying on it.</p>
+    <p class="lead" data-tl="Ginagamit ang buwanang sahod mo sa My days. Base sa holiday pay rules ng DOLE; i-check ang 2027 labor advisory at kontrata mo bago umasa dito.">Uses your monthly pay from My days. Based on DOLE holiday pay rules; check the 2027 labor advisory and your contract before relying on it.</p>
     <div class="mine">
       <div class="card">
-        <h3>Working on a holiday?</h3>
+        <h3 data-tl="May pasok sa holiday?">Working on a holiday?</h3>
         <div class="row">
           <label class="fld" style="grid-column:1/-1">Holiday<select id="hp_day" name="holiday"></select></label>
-          <label class="fld">Overtime hours<input type="number" id="hp_ot" name="ot_hours" min="0" max="16" value="0" inputmode="numeric"></label>
-          <label class="chk"><input type="checkbox" id="hp_rest" name="rest_day"> It’s my rest day</label>
+          <label class="fld"><span data-tl="Oras ng overtime">Overtime hours</span><input type="number" id="hp_ot" name="ot_hours" min="0" max="16" value="0" inputmode="numeric"></label>
+          <label class="chk"><input type="checkbox" id="hp_rest" name="rest_day"> <span data-tl="Rest day ko ito">It’s my rest day</span></label>
         </div>
         <div class="res" id="hp_res" aria-live="polite"></div>
       </div>
@@ -441,7 +447,7 @@ h2,h3{scroll-margin-top:16px}
       <div class="card">
         <h3>13th month pay</h3>
         <div class="row">
-          <label class="fld">Months worked in 2027<input type="number" id="tm_m" name="months" min="1" max="12" value="12" inputmode="numeric"></label>
+          <label class="fld"><span data-tl="Ilang buwan nagtrabaho sa 2027">Months worked in 2027</span><input type="number" id="tm_m" name="months" min="1" max="12" value="12" inputmode="numeric"></label>
         </div>
         <div class="res" id="tm_res" aria-live="polite"></div>
       </div>
@@ -451,18 +457,18 @@ h2,h3{scroll-margin-top:16px}
 
 <section class="sec">
   <div class="wrap">
-    <h2>2027 Philippine long weekends at a glance</h2>
-    <p class="lead">From Proclamation No. 1427, for a Monday to Friday work week.</p>
+    <h2 data-tl="Lahat ng 2027 long weekend sa Pilipinas">2027 Philippine long weekends at a glance</h2>
+    <p class="lead" data-tl="Mula sa Proclamation No. 1427, para sa may pasok Lunes hanggang Biyernes.">From Proclamation No. 1427, for a Monday to Friday work week.</p>
     <ul class="glance">
-      <li><b>Jan 1 to 3: New Year</b>3 days off, no leave needed (Friday holiday).</li>
-      <li><b>Mar 25 to 28: Holy Week</b>4 days off, no leave needed (Maundy Thursday, Good Friday, Black Saturday).</li>
-      <li><b>Apr 9 to 11: Araw ng Kagitingan</b>3 days off, no leave needed (Friday holiday).</li>
-      <li><b>Aug 28 to 30: National Heroes Day</b>3 days off, no leave needed (Monday holiday).</li>
-      <li><b>Oct 30 to Nov 2: All Saints’ and All Souls’ Day</b>4 days off, no leave needed.</li>
-      <li><b>Nov 27 to 30: Bonifacio Day</b>4 days off with 1 leave day on Monday, Nov 29.</li>
-      <li><b>Dec 4 to 12: Immaculate Conception</b>9 days off with 4 leave days (Dec 6, 7, 9, 10).</li>
-      <li><b>Dec 24 to 26: Christmas</b>3 days off, no leave needed.</li>
-      <li><b>Dec 30 to Jan 2, 2028: Rizal Day and New Year’s Eve</b>4 days off, no leave needed.</li>
+      <li data-tl="&lt;b&gt;Jan 1 to 3: New Year&lt;/b&gt;3 araw na off, walang leave (Biyernes ang holiday)."><b>Jan 1 to 3: New Year</b>3 days off, no leave needed (Friday holiday).</li>
+      <li data-tl="&lt;b&gt;Mar 25 to 28: Holy Week&lt;/b&gt;4 araw na off, walang leave (Huwebes Santo, Biyernes Santo, Sabado de Gloria)."><b>Mar 25 to 28: Holy Week</b>4 days off, no leave needed (Maundy Thursday, Good Friday, Black Saturday).</li>
+      <li data-tl="&lt;b&gt;Apr 9 to 11: Araw ng Kagitingan&lt;/b&gt;3 araw na off, walang leave (Biyernes ang holiday)."><b>Apr 9 to 11: Araw ng Kagitingan</b>3 days off, no leave needed (Friday holiday).</li>
+      <li data-tl="&lt;b&gt;Aug 28 to 30: National Heroes Day&lt;/b&gt;3 araw na off, walang leave (Lunes ang holiday)."><b>Aug 28 to 30: National Heroes Day</b>3 days off, no leave needed (Monday holiday).</li>
+      <li data-tl="&lt;b&gt;Oct 30 to Nov 2: Undas&lt;/b&gt;4 araw na off, walang leave."><b>Oct 30 to Nov 2: All Saints’ and All Souls’ Day</b>4 days off, no leave needed.</li>
+      <li data-tl="&lt;b&gt;Nov 27 to 30: Bonifacio Day&lt;/b&gt;4 araw na off, 1 leave lang sa Lunes, Nov 29."><b>Nov 27 to 30: Bonifacio Day</b>4 days off with 1 leave day on Monday, Nov 29.</li>
+      <li data-tl="&lt;b&gt;Dec 4 to 12: Immaculate Conception&lt;/b&gt;9 araw na off, 4 leave lang (Dec 6, 7, 9, 10)."><b>Dec 4 to 12: Immaculate Conception</b>9 days off with 4 leave days (Dec 6, 7, 9, 10).</li>
+      <li data-tl="&lt;b&gt;Dec 24 to 26: Pasko&lt;/b&gt;3 araw na off, walang leave."><b>Dec 24 to 26: Christmas</b>3 days off, no leave needed.</li>
+      <li data-tl="&lt;b&gt;Dec 30 to Jan 2, 2028: Rizal Day at Bisperas ng Bagong Taon&lt;/b&gt;4 araw na off, walang leave."><b>Dec 30 to Jan 2, 2028: Rizal Day and New Year’s Eve</b>4 days off, no leave needed.</li>
     </ul>
   </div>
 </section>
@@ -470,15 +476,17 @@ h2,h3{scroll-margin-top:16px}
 <footer class="foot">
   <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C200 0 400 0 600 20 C800 40 1000 10 1200 0 L1200 40Z" fill="#002577"/></svg>
   <div class="wrap">
-    <p>Dates come from Proclamation No. 1427, s. 2026, signed by the President on September 8, 2026.</p>
-    <p>Eid’l Fitr and Eid’l Adha are also regular holidays, but their 2027 dates will be proclaimed separately. They may create extra long weekends, so check again once they are announced.</p>
-    <p class="credits">Photos from Wikimedia Commons, cropped: <a href="https://commons.wikimedia.org/wiki/File:Boracay_White_Beach.png" target="_blank" rel="noopener">Boracay</a> by Jhun Sacapano (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg" target="_blank" rel="noopener">Elnido</a> by Kalithecat00 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Puerto-Princesa_Subterranean_River_National_Park-112012.jpg" target="_blank" rel="noopener">Puerto</a> by Ron Van Oers (CC BY-SA 3.0 igo), <a href="https://commons.wikimedia.org/wiki/File:Coron_island_-_Straight_out_of_a_dream.jpg" target="_blank" rel="noopener">Coron</a> by Nicko Melendres (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cloud_8,_Siargao_Island.jpg" target="_blank" rel="noopener">Siargao</a> by Billy Palatino (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cebu_Cathedral_2024-07-07.jpg" target="_blank" rel="noopener">Cebu</a> by LMP 2001 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG" target="_blank" rel="noopener">Bohol</a> by P199 (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg" target="_blank" rel="noopener">Davao</a> by Wikityrey (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Baguio_city_proper_overlooking_Burnham-Harrison_side_(Baguio_city;_12-04-2022).jpg" target="_blank" rel="noopener">Baguio</a> by Patrickroque01 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Surf%E2%80%99s_up.jpg" target="_blank" rel="noopener">La Union</a> by Psalm91st (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Taal_Lake_and_Volcano,_Tagaytay,_Philippines.jpg" target="_blank" rel="noopener">Tagaytay</a> by Ray in Manila (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg" target="_blank" rel="noopener">Seoul</a> by Seoul Tourism Archive (KOGL Type 1), <a href="https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg" target="_blank" rel="noopener">Tokyo</a> by Akonnchiroll (CC0), <a href="https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg" target="_blank" rel="noopener">Bangkok</a> by Mastertongapollo (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Taipei_101_sunset_skyline_2015.jpg" target="_blank" rel="noopener">Taipei</a> by 中岑 范姜 (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg" target="_blank" rel="noopener">Hong Kong</a> by Benh LIEU SONG (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg" target="_blank" rel="noopener">Singapore</a> by Supanut Arunoprayote (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Golden_Bridge_Vietnam.jpg" target="_blank" rel="noopener">Da Nang</a> by Deerpeter / Stadsfotos.nl (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Pura_Ulun_Danu_Bratan,_2022.jpg" target="_blank" rel="noopener">Bali</a> by LukeTriton (CC BY-SA 4.0).</p>
-    <p>Whether you get paid for a special non-working day depends on your employer’s policy. This is a planning guide, not legal or payroll advice.</p>
+    <p data-tl="Ang mga petsa ay galing sa Proclamation No. 1427, s. 2026, na pinirmahan ng Pangulo noong September 8, 2026.">Dates come from Proclamation No. 1427, s. 2026, signed by the President on September 8, 2026.</p>
+    <p data-tl="Regular holiday din ang Eid’l Fitr at Eid’l Adha, pero hiwalay iaanunsyo ang petsa nila sa 2027. Puwedeng magkaroon pa ng dagdag na long weekend, kaya balikan ito pag naanunsyo na.">Eid’l Fitr and Eid’l Adha are also regular holidays, but their 2027 dates will be proclaimed separately. They may create extra long weekends, so check again once they are announced.</p>
+    <p class="credits">Photos from Wikimedia Commons, cropped / Mga larawan mula sa Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Boracay_White_Beach.png" target="_blank" rel="noopener">Boracay</a> by Jhun Sacapano (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg" target="_blank" rel="noopener">Elnido</a> by Kalithecat00 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Puerto-Princesa_Subterranean_River_National_Park-112012.jpg" target="_blank" rel="noopener">Puerto</a> by Ron Van Oers (CC BY-SA 3.0 igo), <a href="https://commons.wikimedia.org/wiki/File:Coron_island_-_Straight_out_of_a_dream.jpg" target="_blank" rel="noopener">Coron</a> by Nicko Melendres (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cloud_8,_Siargao_Island.jpg" target="_blank" rel="noopener">Siargao</a> by Billy Palatino (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cebu_Cathedral_2024-07-07.jpg" target="_blank" rel="noopener">Cebu</a> by LMP 2001 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG" target="_blank" rel="noopener">Bohol</a> by P199 (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg" target="_blank" rel="noopener">Davao</a> by Wikityrey (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Baguio_city_proper_overlooking_Burnham-Harrison_side_(Baguio_city;_12-04-2022).jpg" target="_blank" rel="noopener">Baguio</a> by Patrickroque01 (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Surf%E2%80%99s_up.jpg" target="_blank" rel="noopener">La Union</a> by Psalm91st (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Taal_Lake_and_Volcano,_Tagaytay,_Philippines.jpg" target="_blank" rel="noopener">Tagaytay</a> by Ray in Manila (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg" target="_blank" rel="noopener">Seoul</a> by Seoul Tourism Archive (KOGL Type 1), <a href="https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg" target="_blank" rel="noopener">Tokyo</a> by Akonnchiroll (CC0), <a href="https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg" target="_blank" rel="noopener">Bangkok</a> by Mastertongapollo (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Taipei_101_sunset_skyline_2015.jpg" target="_blank" rel="noopener">Taipei</a> by 中岑 范姜 (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg" target="_blank" rel="noopener">Hong Kong</a> by Benh LIEU SONG (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg" target="_blank" rel="noopener">Singapore</a> by Supanut Arunoprayote (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Golden_Bridge_Vietnam.jpg" target="_blank" rel="noopener">Da Nang</a> by Deerpeter / Stadsfotos.nl (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Pura_Ulun_Danu_Bratan,_2022.jpg" target="_blank" rel="noopener">Bali</a> by LukeTriton (CC BY-SA 4.0).</p>
+    <p data-tl="Kung bayad ka sa special non-working day ay depende sa policy ng employer mo. Gabay lang ito sa pagpaplano, hindi legal o payroll advice.">Whether you get paid for a special non-working day depends on your employer’s policy. This is a planning guide, not legal or payroll advice.</p>
   </div>
 </footer>
 
 <script>
 {
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="tl"||q==="en"){localStorage.setItem("lwp-lang",q);return q}return localStorage.getItem("lwp-lang")||"en"}catch(e){return "en"}})();
+const L=(en,tl)=>LANG==="tl"?tl:en;
 const H={
  "2026-12-30":["reg","Rizal Day"],"2026-12-31":["spc","Last Day of the Year"],
  "2027-01-01":["reg","New Year’s Day"],"2027-02-06":["spc","Chinese New Year"],
@@ -489,7 +497,7 @@ const H={
  "2027-11-01":["spc","All Saints’ Day"],"2027-11-02":["spc","All Souls’ Day"],"2027-11-30":["reg","Bonifacio Day"],
  "2027-12-08":["spc","Feast of the Immaculate Conception of Mary"],"2027-12-24":["spc","Christmas Eve"],
  "2027-12-25":["reg","Christmas Day"],"2027-12-30":["reg","Rizal Day"],"2027-12-31":["spc","Last Day of the Year"]};
-const TYPE={reg:"Regular holiday",spc:"Special non-working day",swk:"Special working day: a normal workday"};
+const TYPE={reg:"Regular holiday",spc:"Special non-working day",swk:"Special working day: a normal workday"},TYPE_TL={reg:"Regular holiday",spc:"Special non-working day",swk:"Special working day: may pasok"};
 const DAY=864e5,MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const t0=Date.UTC(2026,11,26),t1=Date.UTC(2028,0,9),y0=Date.UTC(2027,0,1),y1=Date.UTC(2027,11,31);
@@ -526,6 +534,7 @@ const DEST=[["Boracay","Caticlan","Boracay"],["El Nido, Palawan","El Nido","El N
  ["Seoul, Korea","Seoul","Seoul","South Korea"],["Tokyo, Japan","Tokyo","Tokyo","Japan"],["Bangkok, Thailand","Bangkok","Bangkok","Thailand"],["Taipei, Taiwan","Taipei","Taipei","Taiwan"],["Hong Kong","Hong Kong","Hong Kong","Hong Kong"],["Singapore","Singapore","Singapore","Singapore"],["Da Nang, Vietnam","Da Nang","Da Nang","Vietnam"],["Bali, Indonesia","Denpasar","Bali","Indonesia"]];
 const NPH=11,isAbroad=i=>i>=NPH;
 // Philippine passport entry rules as reported in 2026; always confirm with the embassy
+const VISA_TL={11:"Kailangan ng visa sa Korea (visa-free ang Jeju). Mag-apply 1 hanggang 2 buwan bago.",12:"Kailangan ng visa sa Japan. Mag-apply sa accredited agency 1 hanggang 2 buwan bago.",13:"Walang visa na kailangan sa Thailand para sa maikling biyahe.",14:"May visa-free trial ang Taiwan para sa Pinoy; i-check kung tuloy pa bago mag-book.",15:"Walang visa sa Hong Kong hanggang 14 na araw.",16:"Walang visa sa Singapore hanggang 30 araw.",17:"Walang visa sa Vietnam hanggang 21 araw.",18:"Walang visa sa Indonesia hanggang 30 araw; may tourist levy ang Bali pagdating."};
 const VISA={11:"Visa needed for Korea (Jeju is visa-free). Apply 1 to 2 months ahead.",12:"Visa needed for Japan. Apply through an accredited agency 1 to 2 months ahead.",13:"No visa needed for Thailand for short trips.",14:"Taiwan has a visa-free trial for Filipinos; check that it is still on before booking.",15:"No visa needed for Hong Kong for up to 14 days.",16:"No visa needed for Singapore for up to 30 days.",17:"No visa needed for Vietnam for up to 21 days.",18:"No visa needed for Indonesia for up to 30 days; Bali charges a tourist levy on arrival."};
 const CR={"boracay": {"artist": "Jhun Sacapano", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Boracay_White_Beach.png"}, "elnido": {"artist": "Kalithecat00", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg"}, "puerto": {"artist": "Ron Van Oers", "lic": "CC BY-SA 3.0 igo", "page": "https://commons.wikimedia.org/wiki/File:Puerto-Princesa_Subterranean_River_National_Park-112012.jpg"}, "coron": {"artist": "Nicko Melendres", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Coron_island_-_Straight_out_of_a_dream.jpg"}, "siargao": {"artist": "Billy Palatino", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cloud_8,_Siargao_Island.jpg"}, "cebu": {"artist": "LMP 2001", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cebu_Cathedral_2024-07-07.jpg"}, "bohol": {"artist": "P199", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG"}, "davao": {"artist": "Wikityrey", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg"}, "baguio": {"artist": "Patrickroque01", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Baguio_city_proper_overlooking_Burnham-Harrison_side_(Baguio_city;_12-04-2022).jpg"}, "launion": {"artist": "Psalm91st", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Surf%E2%80%99s_up.jpg"}, "tagaytay": {"artist": "Ray in Manila", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Taal_Lake_and_Volcano,_Tagaytay,_Philippines.jpg"}};
 const IMG=["boracay","elnido","puerto","coron","siargao","cebu","bohol","davao","baguio","launion","tagaytay","seoul","tokyo","bangkok","taipei","hongkong","singapore","danang","bali"];
@@ -543,7 +552,9 @@ function paydays(startK){const t=new Date(),out=[];let y=t.getFullYear(),m=t.get
 let LASTTOT=0;
 // month index 0-11 -> [level, text]; generic PH pattern from travel guides, with place tweaks
 const SEA={11:[[2,4,"good","Spring in Korea, cherry blossoms"],[8,10,"good","Autumn leaves in Korea, cool and clear"],[11,1,"ok","Winter in Korea: below zero, bring a thick jacket"],[5,7,"ok","Hot and rainy summer in Korea"]],12:[[2,3,"good","Cherry blossom season in Japan, book early"],[4,4,"ok","Golden Week in Japan: crowded and pricey"],[5,6,"ok","Rainy season in Japan"],[7,8,"risk","Hot, with typhoon risk in Japan"],[9,10,"good","Autumn leaves and cool weather in Japan"],[11,1,"ok","Cold winter in Japan, snow up north"]],13:[[10,1,"good","Cool, dry season in Bangkok, the best time"],[2,4,"ok","Very hot in Bangkok; Songkran water festival mid-April"],[5,9,"ok","Rainy season in Bangkok, short heavy showers"]],14:[[9,3,"good","Cool, pleasant weather in Taipei"],[4,5,"ok","Plum rain season in Taipei"],[6,8,"risk","Typhoon season in Taiwan, check forecasts"]],15:[[9,11,"good","Best weather in Hong Kong, dry and cool"],[0,3,"good","Cool weather in Hong Kong"],[4,4,"ok","Getting hot and humid in Hong Kong"],[5,8,"risk","Typhoon season in Hong Kong"]],16:[[1,9,"good","Singapore is warm all year, short showers"],[10,0,"ok","Rainier months in Singapore"]],17:[[1,4,"good","Dry, sunny season in Da Nang"],[5,7,"good","Hot beach season in Da Nang"],[8,11,"risk","Rainy, flood and storm season in central Vietnam"],[0,0,"ok","Cool and a bit rainy in Da Nang"]],18:[[3,9,"good","Dry season in Bali, the best time"],[10,2,"ok","Rainy season in Bali, green and cheaper"]]};
-function season(m){if(SEA[D]){for(const [a,b,l,t] of SEA[D]){if(a<=b?m>=a&&m<=b:m>=a||m<=b)return [l,t]}return ["ok","Check the weather before you book"]}
+const SEA_TL={"Spring in Korea, cherry blossoms":"Spring sa Korea, may cherry blossoms","Autumn leaves in Korea, cool and clear":"Autumn sa Korea, malamig at maaliwalas","Winter in Korea: below zero, bring a thick jacket":"Winter sa Korea: below zero, magdala ng makapal na jacket","Hot and rainy summer in Korea":"Mainit at maulan na summer sa Korea","Cherry blossom season in Japan, book early":"Cherry blossom season sa Japan, mag-book nang maaga","Golden Week in Japan: crowded and pricey":"Golden Week sa Japan: siksikan at mahal","Rainy season in Japan":"Tag-ulan sa Japan","Hot, with typhoon risk in Japan":"Mainit at may bagyo sa Japan","Autumn leaves and cool weather in Japan":"Autumn leaves at malamig sa Japan","Cold winter in Japan, snow up north":"Malamig na winter sa Japan, may snow sa norte","Cool, dry season in Bangkok, the best time":"Malamig at tuyo sa Bangkok, pinakamagandang panahon","Very hot in Bangkok; Songkran water festival mid-April":"Sobrang init sa Bangkok; Songkran water festival sa gitna ng April","Rainy season in Bangkok, short heavy showers":"Tag-ulan sa Bangkok, malakas pero mabilis na ulan","Cool, pleasant weather in Taipei":"Malamig at presko sa Taipei","Plum rain season in Taipei":"Tag-ulan (plum rain) sa Taipei","Typhoon season in Taiwan, check forecasts":"Bagyo season sa Taiwan, i-check ang forecast","Best weather in Hong Kong, dry and cool":"Pinakamagandang panahon sa Hong Kong, tuyo at malamig","Cool weather in Hong Kong":"Malamig sa Hong Kong","Getting hot and humid in Hong Kong":"Umiinit at maalinsangan sa Hong Kong","Typhoon season in Hong Kong":"Bagyo season sa Hong Kong","Singapore is warm all year, short showers":"Mainit buong taon sa Singapore, mabilis na ulan","Rainier months in Singapore":"Mas maulan na buwan sa Singapore","Dry, sunny season in Da Nang":"Tuyo at maaraw sa Da Nang","Hot beach season in Da Nang":"Mainit, beach season sa Da Nang","Rainy, flood and storm season in central Vietnam":"Tag-ulan, baha at bagyo sa gitnang Vietnam","Cool and a bit rainy in Da Nang":"Malamig at medyo maulan sa Da Nang","Dry season in Bali, the best time":"Tag-araw sa Bali, pinakamagandang panahon","Rainy season in Bali, green and cheaper":"Tag-ulan sa Bali, luntian at mas mura","Check the weather before you book":"I-check ang panahon bago mag-book","Surf season in Siargao, bigger waves":"Surf season sa Siargao, malalaking alon","Cool season in Baguio, bring a jacket":"Malamig sa Baguio, magdala ng jacket","Rainy season in Baguio, roads can close":"Tag-ulan sa Baguio, puwedeng magsara ang daan","Mild weather in Baguio":"Presko sa Baguio","Peak typhoon months: check PAGASA before booking":"Peak ng bagyo: i-check ang PAGASA bago mag-book","Rainy season: cheaper, but bring rain plans":"Tag-ulan: mas mura, pero maghanda ng plan B","Dry and hot summer season, busy and pricier":"Tag-init: mainit, siksikan at mas mahal","Dry season: the best weather":"Tag-araw: pinakamagandang panahon"};
+function season(m){const r=season0(m);return [r[0],L(r[1],SEA_TL[r[1]]||r[1])]}
+function season0(m){if(SEA[D]){for(const [a,b,l,t] of SEA[D]){if(a<=b?m>=a&&m<=b:m>=a||m<=b)return [l,t]}return ["ok","Check the weather before you book"]}
  const nm=DEST[D][0];
  if(/Siargao/.test(nm)&&(m===8||m===9))return ["good","Surf season in Siargao, bigger waves"];
  if(/Baguio/.test(nm)){if(m===11||m<=1)return ["good","Cool season in Baguio, bring a jacket"];if(m>=5&&m<=9)return ["risk","Rainy season in Baguio, roads can close"];return ["ok","Mild weather in Baguio"]}
@@ -552,34 +563,34 @@ function season(m){if(SEA[D]){for(const [a,b,l,t] of SEA[D]){if(a<=b?m>=a&&m<=b:
  if(m>=2&&m<=4)return ["good","Dry and hot summer season, busy and pricier"];
  return ["good","Dry season: the best weather"]}
 function estimate(len){const v=bvals(),a=Math.max(1,BU.ppl|0),k=Math.max(0,BU.kid|0),p=a+k,nights=Math.max(1,len-1),rooms=Math.max(1,Math.ceil(a/2)+Math.max(0,Math.ceil((k-2*Math.ceil(a/2))/2))),cars=Math.max(1,Math.ceil(p/4));
- const tax=isAbroad(D)?a*1620+k*810:0;const parts=[[tax?"Fare + travel tax":"Fare",a*v.fare+k*v.fare*.9+tax],["Hotel",v.hotel*nights*rooms],["Food",(a+k*.6)*v.food*len],["Transport",v.tr*len*cars],["Tours",(a+k*.5)*v.oth*len]];
+ const tax=isAbroad(D)?a*1620+k*810:0;const parts=[[tax?L("Fare + travel tax","Pamasahe + travel tax"):L("Fare","Pamasahe"),a*v.fare+k*v.fare*.9+tax],["Hotel",v.hotel*nights*rooms],[L("Food","Pagkain"),(a+k*.6)*v.food*len],[L("Transport","Transpo"),v.tr*len*cars],["Tours",(a+k*.5)*v.oth*len]];
  const tot=parts.reduce((s2,x)=>s2+x[1],0);LASTTOT=tot;
- const who=a+" adult"+(a>1?"s":"")+(k?", "+k+" kid"+(k>1?"s":""):"");
- const split=a>1?`<span class="each">₱${(Math.ceil(tot/a/10)*10).toLocaleString("en-PH")} per adult</span>`:"";
- return `<div class="est"><div class="tot">about ₱${Math.round(tot).toLocaleString("en-PH")}${split} <small>for ${who}, ${len} days, ${nights} night${nights>1?"s":""}, ${rooms} room${rooms>1?"s":""}</small></div>
+ const who=L(a+" adult"+(a>1?"s":"")+(k?", "+k+" kid"+(k>1?"s":""):""),a+" matanda"+(k?", "+k+" bata":""));
+ const split=a>1?`<span class="each">₱${(Math.ceil(tot/a/10)*10).toLocaleString("en-PH")} ${L("per adult","bawat matanda")}</span>`:"";
+ return `<div class="est"><div class="tot">${L("about","mga")} ₱${Math.round(tot).toLocaleString("en-PH")}${split} <small>${L(`for ${who}, ${len} days, ${nights} night${nights>1?"s":""}, ${rooms} room${rooms>1?"s":""}`,`para sa ${who}, ${len} araw, ${nights} gabi, ${rooms} kwarto`)}</small></div>
  <div class="parts" aria-hidden="true">${parts.map((x,i)=>`<i style="width:${tot?x[1]/tot*100:0}%;background:${PC[i]}"></i>`).join("")}</div>
  <div class="key">${parts.map((x,i)=>`<span><b style="background:${PC[i]}"></b>${x[0]} ₱${Math.round(x[1]).toLocaleString("en-PH")}</span>`).join("")}</div></div>`}
 function estFor(di,len){const sD=D;D=di;const sv=LASTTOT;estimate(len);const t=LASTTOT;D=sD;LASTTOT=sv;return t}
 function tipsFor(x){const len=x.len,start=days[x.a].t,now=Date.parse(todayK()+"T00:00:00Z"),out=[];
  const air=DEST[D][1]&&DEST[D][1]!==FROM[F];
- if(air){const by=start-(isAbroad(D)?95:75)*DAY;out.push(by>now?`Book flights by <b>${nice(by)}</b> (about ${isAbroad(D)?"3":"2 to 3"} months ahead) and watch for seat sales.`:`Close to the date: compare fares today, prices usually rise near holidays.`)}
+ if(air){const by=start-(isAbroad(D)?95:75)*DAY;out.push(by>now?L(`Book flights by <b>${nice(by)}</b> (about ${isAbroad(D)?"3":"2 to 3"} months ahead) and watch for seat sales.`,`Mag-book ng flight bago mag-<b>${nice(by)}</b> (mga ${isAbroad(D)?"3":"2 hanggang 3"} buwan bago) at abangan ang seat sale.`):L(`Close to the date: compare fares today, prices usually rise near holidays.`,`Malapit na: i-compare na ang pamasahe ngayon, kadalasang tumataas ang presyo pag malapit na ang holiday.`))}
  let best=-1,bt=Infinity;const cur=estFor(D,len);for(let i=0;i<DEST.length;i++){if(i===D||isAbroad(i)!==isAbroad(D))continue;const t=estFor(i,len);if(t<bt){bt=t;best=i}}
- if(best>=0&&bt<cur*.85)out.push(`Cheaper idea: <b>${DEST[best][0].split(" (")[0]}</b> at about ₱${Math.round(bt).toLocaleString("en-PH")}, saving ₱${Math.round(cur-bt).toLocaleString("en-PH")}.`);
- if(isAbroad(D)){out.unshift(`${VISA[D]} Passport must be valid 6 months past your trip. Check the embassy site before booking.`);out.push(`Pay the ₱1,620 travel tax (₱810 for kids) online before the airport. It's already in the estimate.`)}
+ if(best>=0&&bt<cur*.85)out.push(L(`Cheaper idea: <b>${DEST[best][0].split(" (")[0]}</b> at about ₱${Math.round(bt).toLocaleString("en-PH")}, saving ₱${Math.round(cur-bt).toLocaleString("en-PH")}.`,`Mas tipid: <b>${DEST[best][0].split(" (")[0]}</b> sa mga ₱${Math.round(bt).toLocaleString("en-PH")}, tipid ka ng ₱${Math.round(cur-bt).toLocaleString("en-PH")}.`));
+ if(isAbroad(D)){out.unshift(L(`${VISA[D]} Passport must be valid 6 months past your trip. Check the embassy site before booking.`,`${VISA_TL[D]} Dapat valid pa ang passport mo nang 6 na buwan pagkatapos ng biyahe. I-check ang site ng embassy bago mag-book.`));out.push(L(`Pay the ₱1,620 travel tax (₱810 for kids) online before the airport. It's already in the estimate.`,`Bayaran online ang ₱1,620 travel tax (₱810 sa bata) bago pumunta sa airport. Kasama na ito sa estimate.`))}
  return out.length?`<div class="tips">${out.map(t=>`<div>${t}</div>`).join("")}</div>`:""}
 let GO={};try{GO=JSON.parse(localStorage.getItem("lwp-goal")||"{}")||{}}catch(e){}
 const saveGO=()=>{try{localStorage.setItem("lwp-goal",JSON.stringify(GO))}catch(e){}};
 function renderGoal(){const el=$("goal");
- if(!GO.amt){el.innerHTML=`<p class="empty" style="margin:0">Tap <b>Make this my ipon goal</b> on any break above. Then log what you save each payday here.</p>`;return}
+ if(!GO.amt){el.innerHTML=L(`<p class="empty" style="margin:0">Tap <b>Make this my ipon goal</b> on any break above. Then log what you save each payday here.</p>`,`<p class="empty" style="margin:0">I-tap ang <b>Gawin kong ipon goal</b> sa kahit anong break sa taas. Tapos ilista dito ang naiipon mo tuwing sweldo.</p>`);return}
  const got=(GO.log||[]).reduce((a,x)=>a+x.v,0),pct=Math.min(100,got/GO.amt*100),left=Math.max(0,GO.amt-got),pd=paydays(GO.start);
- el.innerHTML=`<div><b>${esc(GO.title)}</b></div><div class="big2">${peso(got)} <small style="font:600 14px Inter;color:var(--mut)">of ${peso(GO.amt)}</small></div>
+ el.innerHTML=`<div><b>${esc(GO.title)}</b></div><div class="big2">${peso(got)} <small style="font:600 14px Inter;color:var(--mut)">${L("of","sa")} ${peso(GO.amt)}</small></div>
  <div class="bar"><i style="width:${pct}%"></i></div>
- <p style="margin:0;font-size:14px">${left?`${peso(left)} to go. ${pd?`Save about <b>${peso(Math.ceil(left/pd/50)*50)}</b> each payday (${pd} left).`:"Your trip comes before your next payday, so set this aside now."}`:"Goal reached. Enjoy the trip!"}</p>
- <div class="addrow"><label class="fld">I saved (₱)<input type="number" id="g_add" name="saved" min="0" step="100" inputmode="numeric" placeholder="e.g. 1000"></label><button type="button" class="go" id="g_btn" style="margin:0">Add</button><button type="button" class="goalbtn" id="g_clear" style="margin:0">Remove goal</button></div>`}
+ <p style="margin:0;font-size:14px">${left?L(`${peso(left)} to go. ${pd?`Save about <b>${peso(Math.ceil(left/pd/50)*50)}</b> each payday (${pd} left).`:"Your trip comes before your next payday, so set this aside now."}`,`${peso(left)} pa ang kulang. ${pd?`Mag-ipon ng mga <b>${peso(Math.ceil(left/pd/50)*50)}</b> tuwing sweldo (${pd} sweldo pa).`:"Bago pa ang susunod na sweldo ang biyahe mo, kaya itabi mo na ito ngayon."}`):L("Goal reached. Enjoy the trip!","Naabot mo na ang goal. Enjoy sa biyahe!")}</p>
+ <div class="addrow"><label class="fld">${L("I saved (₱)","Naipon ko (₱)")}<input type="number" id="g_add" name="saved" min="0" step="100" inputmode="numeric" placeholder="${L("e.g. 1000","hal. 1000")}"></label><button type="button" class="go" id="g_btn" style="margin:0">${L("Add","I-add")}</button><button type="button" class="goalbtn" id="g_clear" style="margin:0">${L("Remove goal","Tanggalin ang goal")}</button></div>`}
 function renderPlace(){
  const ab=isAbroad(D);document.querySelectorAll("[data-pg]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.pg===+ab)));
  $("picks").innerHTML=DEST.map((d,i)=>isAbroad(i)!==ab?"":`<button type="button" data-d="${i}" aria-pressed="${i===D}"><img src="images/${IMG[i]}.jpg" alt="" loading="lazy" width="132" height="83"><span>${d[0].split(" (")[0]}</span></button>`).join("");
- const c=CR[IMG[D]];$("dhero").innerHTML=`<img src="images/${IMG[D]}.jpg" alt="${DEST[D][0].split(" (")[0]}" width="800" height="450"><h3>${DEST[D][0].split(" (")[0]}</h3><small>Photo: <a href="${c.page}" target="_blank" rel="noopener">${esc(c.artist)}</a>, ${c.lic}, cropped</small>`}
+ const c=CR[IMG[D]];$("dhero").innerHTML=`<img src="images/${IMG[D]}.jpg" alt="${DEST[D][0].split(" (")[0]}" width="800" height="450"><h3>${DEST[D][0].split(" (")[0]}</h3><small>${L("Photo","Larawan")}: <a href="${c.page}" target="_blank" rel="noopener">${esc(c.artist)}</a>, ${c.lic}, cropped</small>`}
 function fillBudget(){renderPlace();const v=bvals();$("b_ppl").value=BU.ppl;$("b_kid").value=BU.kid|0;document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===BU.ppl+","+(BU.kid|0))));BK.forEach(k=>$("b_"+k).value=v[k]);document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.t===(BU.t==null?1:BU.t))))}
 const enc=encodeURIComponent;
 const AFF={agoda:"",booking:""}; // put affiliate IDs here once approved
@@ -591,17 +602,11 @@ function links(a,b,len,title){
  const ad=Math.max(1,BU.ppl|0),kd=BU.kid|0;
  const cmp=`https://www.google.com/travel/hotels?q=${enc(`hotels in ${city===ctry?city:city+", "+ctry} ${mq(a)} to ${mq(b)} for ${ad} adult${ad>1?"s":""}${kd?` and ${kd} child${kd>1?"ren":""}`:""}`)}&hl=en&gl=ph&curr=PHP`;
  const fl=air&&air!==from?`<a href="https://www.google.com/travel/flights?q=${enc(`Flights from ${from} to ${air} on ${a} through ${b}`)}" target="_blank" rel="noopener">Flights</a>`:"";
- return `<div class="acts"><button type="button" class="pri" data-ics="${a}|${b}|${esc(title)}">Add to calendar</button><button type="button" data-share="${esc(title)}">Share</button><a class="cmp" href="${cmp}" target="_blank" rel="noopener">Compare hotel prices</a>${fl}<a href="${ag}" target="_blank" rel="noopener" translate="no">Agoda</a><a href="${bk}" target="_blank" rel="noopener" translate="no">Booking.com</a><small>“Compare hotel prices” shows Agoda, Booking.com, Trip.com and more side by side for your dates, so you can pick the cheapest${kd?" (tap the guest box there to add the kids)":""}. Prices open in a new tab; your plan stays here.</small></div>`;
-}
-function linksOld(a,b){
- const [,air,city]=DEST[D],from=FROM[F];
- const hotel=`https://www.booking.com/searchresults.html?ss=${enc(city+", Philippines")}&checkin=${a}&checkout=${b}&group_adults=2&no_rooms=1`;
- const fl=air&&air!==from?`<a href="https://www.google.com/travel/flights?q=${enc(`Flights from ${from} to ${air} on ${a} through ${b}`)}" target="_blank" rel="noopener">Find flights</a>`:"";
- return `<div class="book">${fl}<a class="alt" href="${hotel}" target="_blank" rel="noopener">Find hotels in ${DEST[D][0].split(" (")[0].split(",")[0]}</a></div>`;
+ return `<div class="acts"><button type="button" class="pri" data-ics="${a}|${b}|${esc(title)}">${L("Add to calendar","Ilagay sa calendar")}</button><button type="button" data-share="${esc(title)}">${L("Share","I-share")}</button><a class="cmp" href="${cmp}" target="_blank" rel="noopener">${L("Compare hotel prices","I-compare ang presyo")}</a>${fl}<a href="${ag}" target="_blank" rel="noopener" translate="no">Agoda</a><a href="${bk}" target="_blank" rel="noopener" translate="no">Booking.com</a><small>${L(`“Compare hotel prices” shows Agoda, Booking.com, Trip.com and more side by side for your dates, so you can pick the cheapest${kd?" (tap the guest box there to add the kids)":""}. Prices open in a new tab; your plan stays here.`,`Sa “I-compare ang presyo,” makikita mo nang sabay-sabay ang Agoda, Booking.com, Trip.com at iba pa para sa petsa mo, para mapili mo ang pinakamura${kd?" (i-tap doon ang guest box para i-add ang mga bata)":""}. Bubukas ito sa bagong tab; naka-save pa rin dito ang plan mo.`)}</small></div>`;
 }
 const $=id=>document.getElementById(id);
 $("from").innerHTML=FROM.map((f,i)=>`<option value="${i}">${f}</option>`).join("");
-$("dest").innerHTML=`<optgroup label="Philippines">${DEST.map((d,i)=>isAbroad(i)?"":`<option value="${i}">${d[0]}</option>`).join("")}</optgroup><optgroup label="Abroad">${DEST.map((d,i)=>isAbroad(i)?`<option value="${i}">${d[0]}</option>`:"").join("")}</optgroup>`;
+const fillDest=()=>{$("dest").innerHTML=`<optgroup label="${L("Philippines","Pilipinas")}">${DEST.map((d,i)=>isAbroad(i)?"":`<option value="${i}">${d[0]}</option>`).join("")}</optgroup><optgroup label="Abroad">${DEST.map((d,i)=>isAbroad(i)?`<option value="${i}">${d[0]}</option>`:"").join("")}</optgroup>`;$("dest").value=D};fillDest();
 try{const s=JSON.parse(localStorage.getItem("lwp-trip")||"{}");if(FROM[s.f])F=s.f;if(DEST[s.d])D=s.d}catch(e){}
 $("from").value=F;$("dest").value=D;
 for(const id of["from","dest"])$(id).addEventListener("change",()=>{F=+$("from").value;D=+$("dest").value;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}fillBudget();render()});
@@ -632,16 +637,16 @@ function used(kind,exclude){let n=0;for(const e of ME)if(e.k===kind&&e!==exclude
 function costLine(kind,date,n){
  const ds=spread(date,n),in27=ds.filter(k=>k.startsWith("2027")).length,cr=kind==="sl"?ST.slc:ST.vlc,left=Math.max(0,cr-used(kind));
  const paid=Math.min(left,in27),unpaid=n-paid,nm=kind==="sl"?"sick leave":"vacation leave";
- let t=`Off ${ds.length?longD(ds[0]):""}${ds.length>1?" to "+longD(ds[ds.length-1]):""}. `;
- if(unpaid<=0)return t+`Uses ${paid} of your ${left} ${nm} day${left===1?"":"s"} left. No pay lost.`;
+ let t=`${L("Off","Absent")} ${ds.length?longD(ds[0]):""}${ds.length>1?L(" to "," hanggang ")+longD(ds[ds.length-1]):""}. `;
+ if(unpaid<=0)return t+L(`Uses ${paid} of your ${left} ${nm} day${left===1?"":"s"} left. No pay lost.`,`Gagamit ng ${paid} sa ${left} natitirang ${nm} mo. Walang bawas sa sahod.`);
  const r=rate();
- return t+(paid?`Uses your last ${paid} ${nm} day${paid>1?"s":""}, then `:"")+`<b>${unpaid} unpaid day${unpaid>1?"s":""}</b>`+(r?`: about <b>${peso(unpaid*r)}</b> less pay.`:`. Add your monthly pay to see the cost.`);
+ return t+L((paid?`Uses your last ${paid} ${nm} day${paid>1?"s":""}, then `:"")+`<b>${unpaid} unpaid day${unpaid>1?"s":""}</b>`+(r?`: about <b>${peso(unpaid*r)}</b> less pay.`:`. Add your monthly pay to see the cost.`),(paid?`Ubos na ang huling ${paid} ${nm} mo, tapos `:"")+`<b>${unpaid} araw na walang bayad</b>`+(r?`: mga <b>${peso(unpaid*r)}</b> ang bawas sa sahod.`:`. Ilagay ang buwanang sahod mo para makita ang bawas.`));
 }
 function nextOf(e,tk){
  if(e.k==="bd"||e.k==="an"){const md=e.d.slice(5);let y=+tk.slice(0,4),k=y+"-"+md;if(k<tk)k=(y+1)+"-"+md;return k}
  return e.d>=tk?e.d:null;
 }
-function label(e){const nm=(e.name||"").trim();if(e.k==="bd")return nm?nm+"’s birthday":"Birthday";if(e.k==="an")return nm?nm+" anniversary":"Anniversary";if(e.k==="oc")return nm||"Occasion";return KIND[e.k]+(nm?": "+nm:"")}
+function label(e){const nm=(e.name||"").trim();if(e.k==="bd")return nm?L(nm+"’s birthday","Birthday ni "+nm):"Birthday";if(e.k==="an")return nm?L(nm+" anniversary","Anniversary: "+nm):"Anniversary";if(e.k==="oc")return nm||L("Occasion","Okasyon");return KIND[e.k]+(nm?": "+nm:"")}
 function marks(){const occ=new Map(),tk=new Map();
  for(const e of ME){
   if(isLeave(e.k))spread(e.d,e.n).forEach(k=>tk.set(k,label(e)));
@@ -651,20 +656,20 @@ function renderMine(){
  const tk=todayK(),tday=Date.parse(tk+"T00:00:00Z");
  const ups=ME.map(e=>({e,k:nextOf(e,tk)})).filter(x=>x.k).sort((a,b)=>a.k<b.k?-1:1).slice(0,6);
  $("up").innerHTML=ups.length?ups.map(({e,k})=>{const n=Math.round((Date.parse(k+"T00:00:00Z")-tday)/DAY);
-  const when=n===0?"Today!":n===1?"Tomorrow":"in "+n+" days";
-  let extra="";if(e.k==="bd"||e.k==="an"){const yrs=e.y?(+k.slice(0,4))-e.y:0;extra=(yrs>0?" · turns "+yrs:"")+(offDay(k)?" · a day off":" · a workday, file leave?")}
-  return `<li class="${e.k}${n<=7?" soon":""}"><div class="n">${n}<small>${n===0?"today":n===1?"day":"days"}</small></div><div><div class="t">${esc(label(e))}</div><div class="s">${when} · ${longD(k)}${extra}${e.c?" · spend "+peso(e.c):""}</div></div></li>`}).join(""):`<li class="empty" style="display:block;background:none;padding:0">Nothing yet. Add a birthday, like your mum’s, and it will count down here.</li>`;
+  const when=n===0?L("Today!","Ngayon na!"):n===1?L("Tomorrow","Bukas na"):L("in "+n+" days","sa loob ng "+n+" araw");
+  let extra="";if(e.k==="bd"||e.k==="an"){const yrs=e.y?(+k.slice(0,4))-e.y:0;extra=(yrs>0?L(" · turns "+yrs," · "+yrs+" na"):"")+(offDay(k)?L(" · a day off"," · walang pasok"):L(" · a workday, file leave?"," · may pasok, mag-leave ka?"))}
+  return `<li class="${e.k}${n<=7?" soon":""}"><div class="n">${n}<small>${n===0?L("today","ngayon"):L(n===1?"day":"days","araw")}</small></div><div><div class="t">${esc(label(e))}</div><div class="s">${when} · ${longD(k)}${extra}${e.c?L(" · spend "," · gastos ")+peso(e.c):""}</div></div></li>`}).join(""):`<li class="empty" style="display:block;background:none;padding:0">${L("Nothing yet. Add a birthday, like your mum’s, and it will count down here.","Wala pa. Mag-add ng birthday, tulad ng kay Nanay, at may countdown dito.")}</li>`;
  {let tot=0,cnt=0;for(const {e,k} of ME.map(e=>({e,k:nextOf(e,tk)})).filter(x=>x.k)){const n=(Date.parse(k+"T00:00:00Z")-tday)/DAY;if(n<=30&&e.c){tot+=e.c;cnt++}}
-  $("spend30").innerHTML=tot?`Set aside <b>${peso(tot)}</b> for the next 30 days.`:"";}
+  $("spend30").innerHTML=tot?L(`Set aside <b>${peso(tot)}</b> for the next 30 days.`,`Magtabi ng <b>${peso(tot)}</b> para sa susunod na 30 araw.`):"";}
  const r=rate(),parts=[["sl","Sick leave",ST.slc],["vl","Vacation leave",ST.vlc]];let lost=0;
  $("bal").innerHTML=parts.map(([k,nm,cr])=>{const u=used(k),over=Math.max(0,u-cr);lost+=over;const pct=cr?Math.min(100,u/cr*100):(u?100:0);
-  return `<div class="meter">${nm}: ${u} used of ${cr}${over?`, <span style="color:var(--red)">${over} unpaid</span>`:""}<div class="bar${over?" over":""}"><i style="width:${pct}%"></i></div></div>`}).join("")+
-  (r?`<div class="meter">About ${peso(r)} pay per workday${lost?`<span class="big">${peso(lost*r)}</span>lost to unpaid leave so far`:""}</div>`:`<div class="meter" style="color:var(--mut)">Add your monthly pay to see what unpaid days cost.</div>`);
- $("list").innerHTML=ME.slice().sort((a,b)=>a.d<b.d?-1:1).map(e=>`<li><span><b>${esc(label(e))}</b> · ${longD(e.d)}${isLeave(e.k)?" · "+e.n+" workday"+(e.n>1?"s":""):(e.k==="oc"?"":" · every year")}${e.c?" · "+peso(e.c):""}</span><button type="button" data-del="${ME.indexOf(e)}" aria-label="Remove ${esc(label(e))}">✕</button></li>`).join("");
+  return `<div class="meter">${nm}: ${L(`${u} used of ${cr}`,`${u} nagamit sa ${cr}`)}${over?`, <span style="color:var(--red)">${over} ${L("unpaid","walang bayad")}</span>`:""}<div class="bar${over?" over":""}"><i style="width:${pct}%"></i></div></div>`}).join("")+
+  (r?`<div class="meter">${L(`About ${peso(r)} pay per workday`,`Mga ${peso(r)} ang sahod mo kada araw`)}${lost?`<span class="big">${peso(lost*r)}</span>${L("lost to unpaid leave so far","nabawas na dahil sa leave na walang bayad")}`:""}</div>`:`<div class="meter" style="color:var(--mut)">${L("Add your monthly pay to see what unpaid days cost.","Ilagay ang buwanang sahod mo para makita ang bawas pag walang bayad.")}</div>`);
+ $("list").innerHTML=ME.slice().sort((a,b)=>a.d<b.d?-1:1).map(e=>`<li><span><b>${esc(label(e))}</b> · ${longD(e.d)}${isLeave(e.k)?" · "+L(e.n+" workday"+(e.n>1?"s":""),e.n+" araw"):(e.k==="oc"?"":L(" · every year"," · taon-taon"))}${e.c?" · "+peso(e.c):""}</span><button type="button" data-del="${ME.indexOf(e)}" aria-label="Remove ${esc(label(e))}">✕</button></li>`).join("");
 }
 function preview(){const k=$("ftype").value,d=$("fdate").value,n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
  $("fdaysw").style.display=isLeave(k)?"":"none";
- $("fcost").innerHTML=isLeave(k)&&d?costLine(k,d,n):(d&&!isLeave(k)?(k==="oc"?"One-time occasion.":"Repeats every year. You’ll see a countdown."):"");}
+ $("fcost").innerHTML=isLeave(k)&&d?costLine(k,d,n):(d&&!isLeave(k)?(k==="oc"?L("One-time occasion.","Isang beses lang."):L("Repeats every year. You’ll see a countdown.","Taon-taon ito. May countdown ka.")):"");}
 
 function render(){
  $("n").textContent=N;
@@ -679,12 +684,12 @@ function render(){
   total+=x.len;usedL+=x.cost;
   const hs=[...new Set(ds.filter(d=>d.h&&d.off&&!d.we).map(d=>d.h[1]))].join(", ");
   const ratio=x.cost?x.len/x.cost:0;
-  return `<div class="bk${x.cost?"":" free"}">${x.cost&&ratio>=2.2?`<span class="badge">Best value: ${ratio.toFixed(1)} days per leave day</span>`:""}<div class="stub"><b>${x.len}</b><small>days off</small></div><div class="body">
-   <div class="r">${nice(days[x.a].t)} to ${nice(days[x.b].t)}</div><div class="h">${hs}</div>${(()=>{const [lv2,tx]=season(new Date(days[x.a].t).getUTCMonth());return `<span class="season ${lv2}">${tx}</span>`})()}
-   ${x.cost?`<div class="lv">File ${x.cost} leave day${x.cost>1?"s":""}: ${lv.map(d=>`<mark>${nice(d.t)}</mark>`).join("")}</div>`:`<span class="tag">No leave needed</span>`}
-   ${estimate(x.len)}${(()=>{const pd=paydays(days[x.a].k);return pd>0?`<div class="save">Save <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> every payday (15th and 30th) to afford this, ${pd} payday${pd>1?"s":""} to go.</div>`:""})()}${tipsFor(x)}<button type="button" class="goalbtn" data-goal="${x.a}|${x.b}">Make this my ipon goal</button>${links(days[x.a].k,key(days[x.b].t+DAY),x.len,(hs?hs+": ":"")+x.len+" days off, "+nice(days[x.a].t)+" to "+nice(days[x.b].t))}</div></div>`});
- $("breaks").innerHTML=cards.join("")||"<p>No breaks found.</p>";
- $("sum").innerHTML=`<b>${total} days off</b>in ${P.length} breaks, using ${usedL} of your ${N} leave day${N===1?"":"s"}`;
+  return `<div class="bk${x.cost?"":" free"}">${x.cost&&ratio>=2.2?`<span class="badge">${L(`Best value: ${ratio.toFixed(1)} days per leave day`,`Sulit: ${ratio.toFixed(1)} araw kada leave`)}</span>`:""}<div class="stub"><b>${x.len}</b><small>${L("days off","araw off")}</small></div><div class="body">
+   <div class="r">${nice(days[x.a].t)} ${L("to","hanggang")} ${nice(days[x.b].t)}</div><div class="h">${hs}</div>${(()=>{const [lv2,tx]=season(new Date(days[x.a].t).getUTCMonth());return `<span class="season ${lv2}">${tx}</span>`})()}
+   ${x.cost?`<div class="lv">${L(`File ${x.cost} leave day${x.cost>1?"s":""}`,`Mag-file ng ${x.cost} leave`)}: ${lv.map(d=>`<mark>${nice(d.t)}</mark>`).join("")}</div>`:`<span class="tag">${L("No leave needed","Walang leave na kailangan")}</span>`}
+   ${estimate(x.len)}${(()=>{const pd=paydays(days[x.a].k);return pd>0?`<div class="save">${L(`Save <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> every payday (15th and 30th) to afford this, ${pd} payday${pd>1?"s":""} to go.`,`Mag-ipon ng <b>₱${(Math.ceil(LASTTOT/pd/50)*50).toLocaleString("en-PH")}</b> tuwing sweldo (15 at 30) para kayanin ito, ${pd} sweldo pa bago ang biyahe.`)}</div>`:""})()}${tipsFor(x)}<button type="button" class="goalbtn" data-goal="${x.a}|${x.b}">${L("Make this my ipon goal","Gawin kong ipon goal")}</button>${links(days[x.a].k,key(days[x.b].t+DAY),x.len,(hs?hs+": ":"")+x.len+L(" days off, "," araw off, ")+nice(days[x.a].t)+L(" to "," hanggang ")+nice(days[x.b].t))}</div></div>`});
+ $("breaks").innerHTML=cards.join("")||`<p>${L("No breaks found.","Walang nahanap na break.")}</p>`;
+ $("sum").innerHTML=L(`<b>${total} days off</b>in ${P.length} breaks, using ${usedL} of your ${N} leave day${N===1?"":"s"}`,`<b>${total} araw na off</b>sa ${P.length} break, gamit ang ${usedL} sa ${N} leave mo`);
  let html="";const MK=marks();
  for(let m=0;m<12;m++){
   const first=Date.UTC(2027,m,1),pad=new Date(first).getUTCDay(),dim=new Date(Date.UTC(2027,m+1,0)).getUTCDate();
@@ -692,28 +697,28 @@ function render(){
   for(let d=1;d<=dim;d++){const k=key(Date.UTC(2027,m,d)),x=days.find(z=>z.k===k);
    const cls=[x.we?"we":"",brk.has(k)?"brk":"",x.h?x.h[0]:"",leave.has(k)?"lv":"",MK.occ.has(k)?"occ":"",MK.tk.has(k)?"tk":"",(d===15||d===Math.min(30,dim))?"pd":""].join(" ");
    g+=`<button class="${cls}" data-k="${k}" aria-label="${nice(x.t)}${x.h?", "+x.h[1]:""}${leave.has(k)?", file leave":""}">${d}</button>`}
-  const tag=perMonth[m]?`<small>${perMonth[m]} break${perMonth[m]>1?"s":""}</small>`:"";
+  const tag=perMonth[m]?`<small>${perMonth[m]} break${perMonth[m]>1&&LANG!=="tl"?"s":""}</small>`:"";
   html+=`<div class="mo"><h3>${MN[m]}${tag}</h3><div class="g">${g}</div></div>`;
  }
  $("months").innerHTML=html;
  renderMine();
  const tk0=todayK(),nb=P.find(x=>days[x.b].k>=tk0);
  if(nb){const n0=Math.round((days[nb.a].t-Date.parse(tk0+"T00:00:00Z"))/DAY),nm0=[...new Set(days.slice(nb.a,nb.b+1).filter(d=>d.h&&d.off&&!d.we).map(d=>d.h[1]))][0]||"Long weekend";
-  $("next").innerHTML=n0<=0?`<b>Now</b> ${esc(nm0)} break is on!`:`<b>${n0} day${n0>1?"s":""}</b> to your next long weekend: ${esc(nm0)}`;$("next").style.display=""}else $("next").style.display="none";
+  $("next").innerHTML=n0<=0?L(`<b>Now</b> ${esc(nm0)} break is on!`,`<b>Ngayon na</b> ang ${esc(nm0)} break!`):L(`<b>${n0} day${n0>1?"s":""}</b> to your next long weekend: ${esc(nm0)}`,`<b>${n0} araw</b> na lang bago ang susunod mong long weekend: ${esc(nm0)}`);$("next").style.display=""}else $("next").style.display="none";
  const vl=Math.max(0,ST.vlc-used("vl"));
- $("balnote").innerHTML=ST.vlc?`You have ${vl} vacation leave day${vl===1?"":"s"} left.${vl!==N&&vl<=15?` <button type="button" id="usebal">Use ${vl}</button>`:""}`:"";
+ $("balnote").innerHTML=ST.vlc?L(`You have ${vl} vacation leave day${vl===1?"":"s"} left.`,`May ${vl} vacation leave ka pa.`)+(vl!==N&&vl<=15?` <button type="button" id="usebal">${L("Use","Gamitin ang")} ${vl}</button>`:""):"";
  money();
 }
 
 $("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;
 for(const id of["pay","slc","vlc"])$(id).addEventListener("input",()=>{ST[id]=Math.max(0,parseFloat($(id).value)||0);saveMe();render();preview()});
 for(const id of["ftype","fdate","fdays"])$(id).addEventListener("input",preview);
-$("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("ferr").textContent="Pick a date first.";$("fdate").focus();return}$("ferr").textContent="";
+$("addf").addEventListener("submit",ev=>{ev.preventDefault();const k=$("ftype").value,d=$("fdate").value;if(!d){$("ferr").textContent=L("Pick a date first.","Pumili muna ng petsa.");$("fdate").focus();return}$("ferr").textContent="";
  const e={k,d,name:$("fname").value.trim().slice(0,40)};if(isLeave(k))e.n=Math.max(1,Math.min(30,parseInt($("fdays").value)||1));
  if(k==="bd"&&+d.slice(0,4)<+todayK().slice(0,4))e.y=+d.slice(0,4);
  const sp=parseFloat($("fspend").value);if(sp>0)e.c=Math.round(sp);$("fspend").value="";
- ME.push(e);saveMe();$("fname").value="";$("fcost").textContent="Added: "+label(e)+".";render()});
-$("list").addEventListener("click",ev=>{const b=ev.target.closest("button[data-del]");if(!b)return;const i=+b.dataset.del,e=ME[i];if(!e)return;ME.splice(i,1);saveMe();render();toast("Removed "+label(e)+".",()=>{ME.splice(i,0,e);saveMe();render()})});
+ ME.push(e);saveMe();$("fname").value="";$("fcost").textContent=L("Added: ","Nadagdag: ")+label(e)+".";render()});
+$("list").addEventListener("click",ev=>{const b=ev.target.closest("button[data-del]");if(!b)return;const i=+b.dataset.del,e=ME[i];if(!e)return;ME.splice(i,1);saveMe();render();toast(L("Removed ","Tinanggal: ")+label(e)+".",()=>{ME.splice(i,0,e);saveMe();render()})});
 preview();
 const icsD=k=>k.replace(/-/g,"");
 const icsEsc=t=>String(t).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
@@ -724,18 +729,18 @@ function icsFile(evs,name){const st=new Date().toISOString().replace(/[-:]/g,"")
 const nextDay=k=>key(Date.parse(k+"T00:00:00Z")+DAY);
 function toast(msg,undo){$("toastT").textContent=msg;$("toastB").style.display=undo?"":"none";$("toast").classList.add("on");clearTimeout(toast.t);toast.u=undo;toast.t=setTimeout(()=>$("toast").classList.remove("on"),6000)}
 $("toastB").addEventListener("click",()=>{if(toast.u)toast.u();$("toast").classList.remove("on")});
-$("breaks").addEventListener("click",async ev=>{const c=ev.target.closest("button[data-ics]");if(c){const [a,b,t]=c.dataset.ics.split("|");const lv=[...c.closest(".bk").querySelectorAll(".lv mark")].map(m=>m.textContent);icsFile([{s:a,e:b,t:"Long weekend: "+t,a:14,am:lv.length?"File your leave for: "+lv.join(", "):"Long weekend coming up"}],"long-weekend-"+a+".ics");toast("Calendar file made. Open it to add the break.");return}
- const sh=ev.target.closest("button[data-share]");if(sh){const url=location.href.split("#")[0]+"#leave-"+N,text="My 2027 long weekend plan: "+sh.dataset.share;
-  const copy=async()=>{try{await navigator.clipboard.writeText(text+" "+url);toast("Link copied. Paste it in Messenger or Facebook.")}catch(e2){prompt("Copy this link:",url)}};
+$("breaks").addEventListener("click",async ev=>{const c=ev.target.closest("button[data-ics]");if(c){const [a,b,t]=c.dataset.ics.split("|");const lv=[...c.closest(".bk").querySelectorAll(".lv mark")].map(m=>m.textContent);icsFile([{s:a,e:b,t:"Long weekend: "+t,a:14,am:lv.length?"File your leave for: "+lv.join(", "):"Long weekend coming up"}],"long-weekend-"+a+".ics");toast(L("Calendar file made. Open it to add the break.","Nagawa na ang calendar file. Buksan ito para ma-add ang break."));return}
+ const sh=ev.target.closest("button[data-share]");if(sh){const url=location.href.split("#")[0]+"#leave-"+N,text=L("My 2027 long weekend plan: ","Ang 2027 long weekend plan ko: ")+sh.dataset.share;
+  const copy=async()=>{try{await navigator.clipboard.writeText(text+" "+url);toast(L("Link copied. Paste it in Messenger or Facebook.","Nakopya na ang link. I-paste sa Messenger o Facebook."))}catch(e2){prompt(L("Copy this link:","Kopyahin ang link:"),url)}};
   try{if(navigator.share){await navigator.share({title:"2027 Long Weekend Planner Philippines",text,url})}else await copy()}catch(e){if(e&&e.name!=="AbortError")await copy()}}});
-$("icsAll").addEventListener("click",()=>{if(!ME.length){toast("Add a birthday or leave day first.");return}
+$("icsAll").addEventListener("click",()=>{if(!ME.length){toast(L("Add a birthday or leave day first.","Mag-add muna ng birthday o leave."));return}
  const evs=ME.map(e=>{if(isLeave(e.k)){const ds=spread(e.d,e.n);return {s:ds[0]||e.d,e:nextDay(ds[ds.length-1]||e.d),t:label(e)+(e.n>1?" ("+e.n+" days)":""),a:1}}
   const k=(e.k==="oc")?e.d:nextOf(e,todayK())||e.d;return {s:k,e:nextDay(k),t:label(e)+(e.c?" · budget "+peso(e.c):""),r:e.k!=="oc",a:3}});
- icsFile(evs,"my-days.ics");toast("Calendar file made with "+evs.length+" event"+(evs.length>1?"s":"")+".")});
-$("backup").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,mine:ME,set:ST,budget:BU,n:N},null,1)],{type:"application/json"}));a.download="long-weekend-backup-"+todayK()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("Backup saved to your downloads.")});
+ icsFile(evs,"my-days.ics");toast(L("Calendar file made with "+evs.length+" event"+(evs.length>1?"s":"")+".","Nagawa ang calendar file, "+evs.length+" event."))});
+$("backup").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,mine:ME,set:ST,budget:BU,n:N},null,1)],{type:"application/json"}));a.download="long-weekend-backup-"+todayK()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(L("Backup saved to your downloads.","Na-save ang backup sa Downloads mo."))});
 $("restore").addEventListener("change",async()=>{const fl=$("restore").files[0];if(!fl)return;try{const d=JSON.parse(await fl.text());if(!Array.isArray(d.mine))throw 0;
   const ok=d.mine.filter(e=>e&&KIND[e.k]&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>({k:e.k,d:e.d,name:String(e.name||"").slice(0,40),n:isLeave(e.k)?Math.max(1,Math.min(30,e.n|0||1)):undefined,c:e.c>0?Math.round(e.c):undefined,y:e.y|0||undefined}));
-  const prev=ME;ME=ok;if(d.set)Object.assign(ST,{pay:+d.set.pay||0,slc:+d.set.slc||0,vlc:+d.set.vlc||0});saveMe();$("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;render();toast("Restored "+ok.length+" item"+(ok.length===1?"":"s")+".",()=>{ME=prev;saveMe();render()})}catch(e){toast("That file isn’t a planner backup.")}$("restore").value=""});
+  const prev=ME;ME=ok;if(d.set)Object.assign(ST,{pay:+d.set.pay||0,slc:+d.set.slc||0,vlc:+d.set.vlc||0});saveMe();$("pay").value=ST.pay||"";$("slc").value=ST.slc;$("vlc").value=ST.vlc;render();toast(L("Restored "+ok.length+" item"+(ok.length===1?"":"s")+".","Naibalik ang "+ok.length+" item."),()=>{ME=prev;saveMe();render()})}catch(e){toast(L("That file isn’t a planner backup.","Hindi planner backup ang file na ’yan."))}$("restore").value=""});
 document.querySelectorAll("[data-pg]").forEach(b=>b.addEventListener("click",()=>{const want=+b.dataset.pg===1;if(isAbroad(D)===want)return;D=want?NPH:0;$("dest").value=D;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}fillBudget();render()}));
 $("picks").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;D=+b.dataset.d;$("dest").value=D;try{localStorage.setItem("lwp-trip",JSON.stringify({f:F,d:D}))}catch(e){}fillBudget();render();b.scrollIntoView({block:"nearest",inline:"nearest"})});
 document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{BU.t=+b.dataset.t;BU.ov[D]={};saveBU();fillBudget();render()}));
@@ -743,19 +748,19 @@ const HOL=Object.entries(H).filter(([k,v])=>k.startsWith("2027")&&v[0]!=="swk");
 $("hp_day").innerHTML=HOL.map(([k,v],i)=>`<option value="${i}">${v[1]} · ${nice(Date.parse(k+"T00:00:00Z"))}</option>`).join("");
 {const tk1=todayK(),ni=HOL.findIndex(([k])=>k>=tk1);if(ni>0)$("hp_day").value=ni}
 $("breaks").addEventListener("click",ev=>{const g=ev.target.closest("button[data-goal]");if(!g)return;const [a,b2]=g.dataset.goal.split("|").map(Number);estimate(b2-a+1);
- GO={amt:Math.round(LASTTOT/100)*100,title:DEST[D][0].split(" (")[0]+", "+nice(days[a].t)+" to "+nice(days[b2].t),start:days[a].k,log:(GO.log||[])};saveGO();renderGoal();toast("Ipon goal set: "+peso(GO.amt)+".");$("goalcard").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})});
-$("goal").addEventListener("click",ev=>{if(ev.target.id==="g_btn"){const v=parseFloat($("g_add").value);if(v>0){GO.log=(GO.log||[]).concat({d:todayK(),v:Math.round(v)});saveGO();renderGoal();toast("Saved "+peso(v)+". Keep going!")}}
- if(ev.target.id==="g_clear"){const prev=GO;GO={};saveGO();renderGoal();toast("Goal removed.",()=>{GO=prev;saveGO();renderGoal()})}});
+ GO={amt:Math.round(LASTTOT/100)*100,title:DEST[D][0].split(" (")[0]+", "+nice(days[a].t)+" to "+nice(days[b2].t),start:days[a].k,log:(GO.log||[])};saveGO();renderGoal();toast(L("Ipon goal set: ","Na-set ang ipon goal: ")+peso(GO.amt)+".");$("goalcard").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})});
+$("goal").addEventListener("click",ev=>{if(ev.target.id==="g_btn"){const v=parseFloat($("g_add").value);if(v>0){GO.log=(GO.log||[]).concat({d:todayK(),v:Math.round(v)});saveGO();renderGoal();toast(L("Saved "+peso(v)+". Keep going!","Naipon: "+peso(v)+". Tuloy lang!"))}}
+ if(ev.target.id==="g_clear"){const prev=GO;GO={};saveGO();renderGoal();toast(L("Goal removed.","Tinanggal ang goal."),()=>{GO=prev;saveGO();renderGoal()})}});
 function money(){renderGoal();const r=rate();
  const [k,v]=HOL[+$("hp_day").value||0],reg=v[0]==="reg",rest=$("hp_rest").checked,ot=Math.max(0,Math.min(16,parseFloat($("hp_ot").value)||0));
  const pct=reg?(rest?260:200):(rest?150:130),otp=pct*1.3;
- if(!r){$("hp_res").innerHTML=`<p style="margin:0">Add your monthly pay in My days to see your holiday pay.</p>`;$("tm_res").innerHTML=$("hp_res").innerHTML;return}
+ if(!r){$("hp_res").innerHTML=`<p style="margin:0">${L("Add your monthly pay in My days to see your holiday pay.","Ilagay ang buwanang sahod mo sa My days para makita ang holiday pay mo.")}</p>`;$("tm_res").innerHTML=$("hp_res").innerHTML;return}
  const base=r*pct/100,otPay=ot*(r/8)*otp/100,tot=base+otPay;
- $("hp_res").innerHTML=`<div class="big2">${peso(tot)}</div><p>If you work ${v[1]} (${reg?"regular holiday":"special non-working day"}${rest?", on your rest day":""}): ${pct}% of your ${peso(r)} daily pay${ot?`, plus ${ot} overtime hour${ot>1?"s":""} at ${Math.round(otp)}% (${peso(otPay)})`:""}.</p><p>If you don’t work: ${reg?`you still get ${peso(r)} (100%).`:"no work, no pay, unless your company pays it."}</p>`;
+ $("hp_res").innerHTML=`<div class="big2">${peso(tot)}</div>`+L(`<p>If you work ${v[1]} (${reg?"regular holiday":"special non-working day"}${rest?", on your rest day":""}): ${pct}% of your ${peso(r)} daily pay${ot?`, plus ${ot} overtime hour${ot>1?"s":""} at ${Math.round(otp)}% (${peso(otPay)})`:""}.</p><p>If you don’t work: ${reg?`you still get ${peso(r)} (100%).`:"no work, no pay, unless your company pays it."}</p>`,`<p>Kung papasok ka sa ${v[1]} (${reg?"regular holiday":"special non-working day"}${rest?", sa rest day mo":""}): ${pct}% ng ${peso(r)} na arawang sahod mo${ot?`, dagdag ang ${ot} oras na overtime sa ${Math.round(otp)}% (${peso(otPay)})`:""}.</p><p>Kung hindi ka papasok: ${reg?`may ${peso(r)} ka pa rin (100%).`:"no work, no pay, maliban kung binabayaran ito ng kumpanya mo."}</p>`);
  const m=Math.max(1,Math.min(12,parseInt($("tm_m").value)||12)),tm=ST.pay*m/12;
  let dec=0;for(const e of ME){const nk=nextOf(e,"2027-12-01");if(e.c&&nk&&nk.startsWith("2027-12"))dec+=e.c}
  const unusedV=Math.max(0,ST.vlc-used("vl"));
- $("tm_res").innerHTML=`<div class="big2">${peso(tm)}</div><p>Monthly basic pay × ${m} ÷ 12. Your employer must pay it on or before December 24.</p>${dec?`<p>After your December plans (${peso(dec)}), about <b>${peso(tm-dec)}</b> is left.</p>`:""}${unusedV&&r?`<p>Unused leave: ${unusedV} day${unusedV>1?"s":""} worth about <b>${peso(unusedV*r)}</b> if your company converts leave to cash. By law, up to 5 days of service incentive leave can be.</p>`:""}`;
+ $("tm_res").innerHTML=`<div class="big2">${peso(tm)}</div>`+L(`<p>Monthly basic pay × ${m} ÷ 12. Your employer must pay it on or before December 24.</p>${dec?`<p>After your December plans (${peso(dec)}), about <b>${peso(tm-dec)}</b> is left.</p>`:""}${unusedV&&r?`<p>Unused leave: ${unusedV} day${unusedV>1?"s":""} worth about <b>${peso(unusedV*r)}</b> if your company converts leave to cash. By law, up to 5 days of service incentive leave can be.</p>`:""}`,`<p>Buwanang basic pay × ${m} ÷ 12. Dapat ibigay ito ng employer mo hanggang December 24.</p>${dec?`<p>Pagkatapos ng December plans mo (${peso(dec)}), mga <b>${peso(tm-dec)}</b> ang matitira.</p>`:""}${unusedV&&r?`<p>Hindi nagamit na leave: ${unusedV} araw, mga <b>${peso(unusedV*r)}</b> kung kino-convert ng kumpanya mo sa cash. Ayon sa batas, hanggang 5 araw ng service incentive leave ang puwedeng i-convert.</p>`:""}`);
 }
 for(const id of["hp_day","hp_ot","hp_rest","tm_m"])$(id).addEventListener("input",money);
 $("hp_rest").addEventListener("change",money);
@@ -766,12 +771,23 @@ $("months").addEventListener("click",e=>{
  const b=e.target.closest("button[data-k]");if(!b)return;
  const x=days.find(z=>z.k===b.dataset.k),lv=b.classList.contains("lv"),br=b.classList.contains("brk");
  let s=nice(x.t)+": ";
- if(x.h)s+=x.h[1]+" ("+TYPE[x.h[0]]+")";else if(lv)s+="file leave on this day";else if(x.we)s+="weekend";else s+="regular workday";
- if(x.h&&lv)s+=". File leave on this day";
- if(br&&!lv&&!x.h)s+=", part of a break";
- const MK=marks();if(MK.occ.has(x.k))s+=". "+MK.occ.get(x.k).join(", ");if(MK.tk.has(x.k))s+=". Your leave: "+MK.tk.get(x.k);
+ if(x.h)s+=x.h[1]+" ("+L(TYPE[x.h[0]],TYPE_TL[x.h[0]])+")";else if(lv)s+=L("file leave on this day","mag-file ng leave sa araw na ito");else if(x.we)s+="weekend";else s+=L("regular workday","regular na pasok");
+ if(x.h&&lv)s+=L(". File leave on this day",". Mag-file ng leave sa araw na ito");
+ if(br&&!lv&&!x.h)s+=L(", part of a break",", parte ng break");
+ const MK=marks();if(MK.occ.has(x.k))s+=". "+MK.occ.get(x.k).join(", ");if(MK.tk.has(x.k))s+=L(". Your leave: ",". Leave mo: ")+MK.tk.get(x.k);
  $("info").textContent=s+".";
 });
+function applyLang(){
+ document.documentElement.lang=LANG==="tl"?"fil":"en";
+ document.querySelectorAll("[data-tl]").forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=LANG==="tl"?el.dataset.tl:el.dataset.en});
+ document.querySelectorAll("[data-tlp]").forEach(el=>{if(el.dataset.enp==null)el.dataset.enp=el.placeholder;el.placeholder=LANG==="tl"?el.dataset.tlp:el.dataset.enp});
+ $("lang").textContent=LANG==="tl"?"English":"Taglish";
+ document.title=L("2027 Long Weekend Planner Philippines: Best Leave Dates","2027 Long Weekend Planner Pilipinas: Kailan Mag-file ng Leave");
+}
+applyLang();
+$("lang").addEventListener("click",()=>{LANG=LANG==="tl"?"en":"tl";try{localStorage.setItem("lwp-lang",LANG)}catch(e){}
+ try{const u=new URL(location.href);u.searchParams.delete("lang");history.replaceState(null,"",u)}catch(e){}
+ applyLang();fillDest();fillBudget();render();preview();toast(L("Switched to English.","Taglish na tayo!"))});
 hot?.snapshot?.(()=>({n:N,f:F,d:D}));
 const start=d=>{if(!fromHash()&&d&&d.n>=0&&d.n<=15)N=d.n;if(d&&FROM[d.f])F=d.f;if(d&&DEST[d.d])D=d.d;$("from").value=F;$("dest").value=D;fillBudget();render()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
